@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch 3 Paper Notes · Motion in a Plane (Stage 4 Condensed)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #e5e7eb; color: #1e293b;
+      font-family: "Patrick Hand", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16.5px; line-height: 1.5;
+      padding-bottom: 80px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
+      border-bottom: 1px solid #cbd5e1; padding: 10px 22px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; font-size: 12.5px;
+    }
+    .topbar a, .topbar button {
+      text-decoration: none; color: #334155; padding: 5px 11px;
+      border: 1px solid #cbd5e1; border-radius: 7px; background: #fff;
+      cursor: pointer; font-family: inherit; font-size: 12.5px;
+    }
+    .topbar a.active { background: #fef3c7; color: #92400e; border-color: #fcd34d; font-weight: 600; }
+    .topbar a:hover, .topbar button:hover { background: #f8fafc; }
+
+    /* Pure bright white blank A4 paper sheet */
+    .paper {
+      position: relative;
+      width: 210mm; min-height: 297mm; max-width: calc(100% - 24px);
+      margin: 26px auto; background: #ffffff;
+      padding: 34px 40px 38px 46px;
+      border: 1px solid #e2e8f0; border-radius: 2px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05), 0 18px 40px rgba(0,0,0,0.09);
+      overflow: hidden;
+    }
+    /* Very faint dot-grid feel like real dot paper (optional subtle dots) */
+    .paper.dotted {
+      background-image: radial-gradient(#e2e8f0 0.9px, transparent 0.9px);
+      background-size: 20px 20px;
+    }
+    .hand-title {
+      font-family: "Caveat", cursive; font-size: 40px; font-weight: 700;
+      color: #0f172a; line-height: 1; margin: 0;
+    }
+    .pg-meta {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-bottom: 2px solid #334155; padding-bottom: 8px; margin-bottom: 18px;
+    }
+    .pg-tag {
+      font-family: "Caveat", cursive; font-size: 20px; color: #64748b;
+    }
+
+    /* Highlighter swipes */
+    .hl-y { background: linear-gradient(104deg, rgba(254,240,138,0) 0.9%, #fef08a 2.4%, #fef08a 96%, rgba(254,240,138,0) 98%); padding: 0 5px; border-radius: 4px; }
+    .hl-b { background: linear-gradient(104deg, rgba(191,219,254,0) 0.9%, #dbeafe 2.4%, #dbeafe 96%, rgba(191,219,254,0) 98%); padding: 0 5px; border-radius: 4px; }
+    .hl-g { background: linear-gradient(104deg, rgba(187,247,208,0) 0.9%, #dcfce7 2.4%, #dcfce7 96%, rgba(187,247,208,0) 98%); padding: 0 5px; border-radius: 4px; }
+    .hl-p { background: linear-gradient(104deg, rgba(254,202,202,0) 0.9%, #fee2e2 2.4%, #fee2e2 96%, rgba(254,202,202,0) 98%); padding: 0 5px; border-radius: 4px; }
+
+    /* Freeform organic columns — no boxy card borders! */
+    .flow {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start;
+    }
+    .flow.equal { grid-template-columns: 1fr 1fr; gap: 26px; }
+    .zone { padding: 4px 2px; position: relative; }
+    .zone h2 {
+      font-family: "Caveat", cursive; font-size: 27px; font-weight: 700;
+      margin: 8px 0 4px; color: #1e3a8a; line-height: 1.1;
+    }
+    .zone h2.red { color: #b91c1c; }
+    .zone h2.green { color: #047857; }
+    .zone h2.amber { color: #b45309; }
+
+    .doodle-box {
+      border: 2px solid #1e3a8a;
+      border-radius: 14px 4px 12px 6px / 6px 14px 4px 12px;
+      padding: 8px 14px; margin: 10px 0;
+      background: #f8fbff;
+      display: inline-block; width: 100%;
+    }
+    .doodle-box.amber { border-color: #b45309; background: #fffdf5; }
+    .doodle-box.green { border-color: #047857; background: #f7fdf9; }
+    .doodle-box.red { border-color: #b91c1c; background: #fff8f8; }
+
+    .margin-note {
+      font-family: "Caveat", cursive; font-size: 19px; color: #b91c1c;
+      line-height: 1.18; transform: rotate(-1.2deg);
+      margin: 8px 0; padding-left: 10px;
+      border-left: 2.5px dashed #fca5a5;
+    }
+    .margin-note.blue { color: #1d4ed8; border-left-color: #93c5fd; transform: rotate(0.8deg); }
+
+    .katex { font-size: 0.96em; }
+    .mini-list { margin: 4px 0 8px; padding-left: 18px; }
+    .mini-list li { margin-bottom: 3px; }
+    .arrow-divider {
+      border: none; border-top: 2px dashed #cbd5e1; margin: 14px 0;
+    }
+    .stamp {
+      font-family: "Caveat", cursive; font-size: 18px; font-weight: 700;
+      color: #047857; border: 2px solid #047857; border-radius: 999px;
+      padding: 2px 12px; display: inline-block; transform: rotate(-3deg);
+    }
+    .bl-strip {
+      margin-top: 20px; padding-top: 12px; border-top: 1.5px dashed #cbd5e1;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 11.5px; color: #64748b;
+    }
+    .bl-pill {
+      display: inline-block; font-size: 11px; color: #1e3a8a;
+      background: #eff6ff; border: 1px solid #bfdbfe;
+      padding: 2px 8px; border-radius: 5px; text-decoration: none; margin: 3px 4px 0 0;
+    }
+    .sketch svg { max-width: 100%; height: auto; display: block; margin: 4px auto; }
+    @media (max-width: 720px) {
+      .paper { padding: 24px 18px; }
+      .flow, .flow.equal { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .topbar { display: none; }
+      .paper { margin: 0; box-shadow: none; border: none; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><a href="../#/" style="text-decoration:none;background:#0f172a;color:#fff;padding:5px 10px;border-radius:7px;font-weight:700;font-family:-apple-system,sans-serif;font-size:12px">← NCERT Atlas</a>
+    <div><strong>Stage 4 · Blank-Paper Notes</strong> (Class 11 Physics Ch 3 · Copy straight onto paper!)</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <a href="./blueprint-phys11-ch3.html">0. Zero-Gap Map</a>
+      <a href="./learn-phys11-ch3-1.html">1. Learn &amp; Practice (Deep)</a>
+      <a class="active" href="./notes-phys11-ch3.html">2. Paper Notes (Loose)</a>
+      <a href="./textbook-phys11-ch3.html">3. Editorial Textbook</a>
+      <a href="../#/library">4. Excalidraw</a>
+      <button onclick="window.print()">🖨️ Print</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAPER SHEET 1: VECTORS & Δv ==================== -->
+  <section class="paper dotted">
+    <div class="pg-meta">
+      <div>
+        <div class="hand-title">Ch 3 · Motion in a Plane</div>
+        <div style="font-size:15px;color:#475569;margin-top:2px">Big Idea: <span class="hl-y">curved 2D motion = two straight 1D shadows sharing the same clock t</span></div>
+      </div>
+      <div class="pg-tag">Sheet 1 / 2 · Vectors</div>
+    </div>
+
+    <!-- Top freeform sketch + core idea -->
+    <div class="flow">
+      <div class="zone">
+        <h2>1. Why + / − breaks in 2D</h2>
+        <p style="margin:2px 0 6px">In 1D, direction is just <code>+</code> or <code>−</code>. In 2D, you can point anywhere in $360^\circ$! So:</p>
+        <div class="doodle-box green">
+          <strong>Vector test (all 3 needed!):</strong><br/>
+          ✓ size (magnitude) &nbsp; ✓ direction &nbsp; ✓ obeys triangle law<br/>
+          <span style="font-size:14.5px;color:#475569"><em>Sneaky trap:</em> Electric current has arrows but adds like $3+4=7\text{ A}$ → <strong>scalar!</strong></span>
+        </div>
+
+        <h2 style="margin-top:12px">2. Split ANY arrow into 2 shadows</h2>
+        <p style="margin:2px 0 4px">Shine a flashlight straight down &amp; sideways →</p>
+        <div class="doodle-box">
+          $$\vec{A} = A_x\hat{\imath} + A_y\hat{\jmath}$$
+          <span class="hl-b">touching $\theta$ → $\cos\theta$</span> &nbsp;&nbsp;|&nbsp;&nbsp; <span class="hl-y">across from $\theta$ → $\sin\theta$</span>
+        </div>
+        <div class="margin-note">
+          ★ DON'T memorize “x is cos”!<br/>
+          If θ touches y-axis → Aᵧ = A cos θ, Aₓ = A sin θ!
+        </div>
+      </div>
+
+      <!-- Hand-drawn resolution sketch -->
+      <div class="zone sketch">
+        <svg viewBox="0 0 260 198" xmlns="http://www.w3.org/2000/svg" font-family="Patrick Hand,sans-serif">
+          <defs>
+            <marker id="paB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1e3a8a"/></marker>
+            <marker id="paG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#047857"/></marker>
+            <marker id="paO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#b45309"/></marker>
+          </defs>
+          <!-- axes -->
+          <path d="M 28 158 Q 130 156 238 158" stroke="#475569" stroke-width="1.6" fill="none"/>
+          <path d="M 42 174 Q 40 96 42 26" stroke="#475569" stroke-width="1.6" fill="none"/>
+          <text x="242" y="162" font-size="14" fill="#334155">x</text>
+          <text x="38" y="20" font-size="14" fill="#334155">y</text>
+          <!-- shaded triangle -->
+          <polygon points="42,158 190,158 190,54" fill="#fef9c3" opacity="0.55"/>
+          <!-- arrows -->
+          <path d="M 42 158 L 187 56" stroke="#1e3a8a" stroke-width="2.8" marker-end="url(#paB)"/>
+          <path d="M 42 158 L 186 158" stroke="#047857" stroke-width="2.5" marker-end="url(#paG)"/>
+          <path d="M 190 158 L 190 58" stroke="#b45309" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#paO)"/>
+          <!-- theta -->
+          <path d="M 80 158 A 38 38 0 0 0 72 137" fill="none" stroke="#111827" stroke-width="1.5"/>
+          <text x="86" y="149" font-size="15" fill="#111827">θ</text>
+          <!-- labels -->
+          <text x="98" y="96" font-size="16" font-weight="700" fill="#1e3a8a">A</text>
+          <text x="112" y="178" text-anchor="middle" font-size="14" fill="#047857">Aₓ = A cos θ</text>
+          <text x="197" y="110" font-size="13.5" fill="#b45309">Aᵧ =</text>
+          <text x="197" y="126" font-size="13.5" fill="#b45309">A sin θ</text>
+          <text x="130" y="194" text-anchor="middle" font-size="12.5" fill="#64748b">(remember: 3-4-5 → 37° &amp; 53°!)</text>
+        </svg>
+        <div style="text-align:center;margin-top:6px;font-size:14.5px;color:#334155">
+          <strong>4 Quadrant signs:</strong> &nbsp;
+          <span class="hl-g">Q1 (+,+)</span> &nbsp; <span class="hl-b">Q2 (−,+)</span> &nbsp; <span class="hl-p">Q3 (−,−)</span> &nbsp; <span class="hl-y">Q4 (+,−)</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="arrow-divider"/>
+
+    <!-- Adding & Subtracting -->
+    <div class="flow equal">
+      <div class="zone">
+        <h2>3. Adding Arrows</h2>
+        <p style="margin:2px 0 4px"><strong>2 arrows (Parallelogram / Triangle):</strong></p>
+        <div class="doodle-box amber">
+          $$R = \sqrt{A^2 + B^2 + 2AB\cos\theta}$$
+          $$\tan\alpha = \frac{B\sin\theta}{A + B\cos\theta}$$
+          <div style="font-size:13.5px;color:#64748b;margin-top:2px">θ = angle <strong>tail-to-tail!</strong> Result stuck in $[|A-B|,\, A+B]$</div>
+        </div>
+        <p style="margin:6px 0 2px"><strong>3+ arrows (always use shadows!):</strong></p>
+        <ul class="mini-list">
+          <li>$R_x = \sum A_x$, &nbsp; $R_y = \sum A_y$</li>
+          <li>$|\vec{R}| = \sqrt{R_x^2 + R_y^2}$</li>
+          <li>$\tan\alpha = \dfrac{|R_y|}{|R_x|}$ → <em>check quadrant dot first!</em></li>
+        </ul>
+      </div>
+
+      <div class="zone">
+        <h2 class="red">4. Subtracting (Δv Secret!)</h2>
+        <div class="doodle-box red">
+          $$\vec{A} - \vec{B} = \vec{A} + (-\vec{B})$$
+          $$|\vec{A}-\vec{B}| = \sqrt{A^2 + B^2 - 2AB\cos\theta}$$
+        </div>
+        <!-- mini delta-v doodle -->
+        <svg viewBox="0 0 240 104" xmlns="http://www.w3.org/2000/svg" font-family="Patrick Hand,sans-serif">
+          <defs>
+            <marker id="dvB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1e3a8a"/></marker>
+            <marker id="dvG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#047857"/></marker>
+            <marker id="dvR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#b91c1c"/></marker>
+          </defs>
+          <line x1="40" y1="84" x2="40" y2="20" stroke="#047857" stroke-width="2.4" marker-end="url(#dvG)"/>
+          <line x1="40" y1="84" x2="112" y2="84" stroke="#1e3a8a" stroke-width="2.4" marker-end="url(#dvB)"/>
+          <line x1="40" y1="20" x2="110" y2="82" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#dvR)"/>
+          <text x="20" y="54" font-size="13" fill="#047857">vᵢ</text>
+          <text x="76" y="98" text-anchor="middle" font-size="13" fill="#1e3a8a">v_f</text>
+          <text x="80" y="38" font-size="12.5" font-weight="700" fill="#b91c1c">Δv = v_f − vᵢ</text>
+          <text x="152" y="52" font-size="12" fill="#334155">arrow goes</text>
+          <text x="152" y="68" font-size="12" font-weight="700" fill="#b91c1c">initial → final!</text>
+          <text x="152" y="86" font-size="11" fill="#64748b">(speed same ≠ Δv=0!)</text>
+        </svg>
+      </div>
+    </div>
+
+    <hr class="arrow-divider"/>
+
+    <!-- Fast Symmetry Cheat Strip -->
+    <div style="margin-top:6px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <strong style="font-size:16px">⚡ Equal-vector cheat line ($A = B = F \implies R = 2F\cos(\theta/2)$):</strong>
+        <span class="stamp">Check in 5 sec!</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:10px;padding:8px 12px;background:#f8fafc;border-radius:10px;border:1.5px dashed #cbd5e1;font-size:15.5px">
+        <span><strong>0°</strong> → $2F$</span>
+        <span><strong>60°</strong> → $F\sqrt{3}$</span>
+        <span><strong>90°</strong> → $F\sqrt{2}$</span>
+        <span><span class="hl-y"><strong>120°</strong> → $F$</span></span>
+        <span><strong>180°</strong> → $0$</span>
+      </div>
+    </div>
+
+    <div class="margin-note blue" style="margin-top:18px">
+      <strong>Link to Sheet 2 →</strong> Now plug $\vec{r} = x\hat{\imath}+y\hat{\jmath}$, $\vec{v} = v_x\hat{\imath}+v_y\hat{\jmath}$, $\vec{a} = a_x\hat{\imath}+a_y\hat{\jmath}$ into gravity ($a_x=0,\, a_y=-g$) → you get ALL of Projectile Motion for free!
+    </div>
+  </section>
+
+  <!-- ==================== PAPER SHEET 2: PROJECTILE + RIVER + UCM ==================== -->
+  <section class="paper dotted">
+    <div class="pg-meta">
+      <div>
+        <div class="hand-title">Projectiles, River-Boat &amp; Circles</div>
+        <div style="font-size:15px;color:#475569;margin-top:2px">One clock $t$ ties both axes together!</div>
+      </div>
+      <div class="pg-tag">Sheet 2 / 2 · 2D Motion</div>
+    </div>
+
+    <!-- Projectile sketch across top -->
+    <div class="zone sketch" style="margin-bottom:6px">
+      <h2 class="green">5. Projectile Motion (Ground to Ground)</h2>
+      <svg viewBox="0 0 600 185" xmlns="http://www.w3.org/2000/svg" font-family="Patrick Hand,sans-serif">
+        <defs>
+          <marker id="pjB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1e3a8a"/></marker>
+          <marker id="pjG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#047857"/></marker>
+          <marker id="pjO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#b45309"/></marker>
+          <marker id="pjR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#b91c1c"/></marker>
+        </defs>
+        <!-- Ground -->
+        <line x1="30" y1="150" x2="570" y2="150" stroke="#334155" stroke-width="2"/>
+        <!-- Parabolic arc -->
+        <path d="M 60 150 Q 290 -30 520 150" fill="none" stroke="#1e3a8a" stroke-width="2.8"/>
+        <!-- Launch vector & components -->
+        <line x1="60" y1="150" x2="128" y2="96" stroke="#1e3a8a" stroke-width="2.4" marker-end="url(#pjB)"/>
+        <line x1="60" y1="150" x2="126" y2="150" stroke="#047857" stroke-width="2.2" marker-end="url(#pjG)"/>
+        <line x1="60" y1="150" x2="60" y2="98" stroke="#b45309" stroke-width="2.2" marker-end="url(#pjO)"/>
+        <path d="M 92 150 A 32 32 0 0 0 85 130" fill="none" stroke="#111827" stroke-width="1.3"/>
+        <text x="95" y="142" font-size="13">θ</text>
+        <text x="72" y="114" font-size="14" font-weight="700" fill="#1e3a8a">u</text>
+        <text x="88" y="167" font-size="13" fill="#047857">uₓ = u cos θ (const!)</text>
+        <text x="14" y="106" font-size="13" fill="#b45309">uᵧ =</text>
+        <text x="14" y="120" font-size="13" fill="#b45309">u sin θ</text>
+        <!-- Top point -->
+        <circle cx="290" cy="60" r="4.5" fill="#b91c1c"/>
+        <line x1="290" y1="60" x2="348" y2="60" stroke="#047857" stroke-width="2.2" marker-end="url(#pjG)"/>
+        <line x1="290" y1="60" x2="290" y2="96" stroke="#b91c1c" stroke-width="2" marker-end="url(#pjR)"/>
+        <text x="352" y="64" font-size="12.5" fill="#047857">vₓ = u cos θ</text>
+        <text x="297" y="88" font-size="12.5" fill="#b91c1c">g ↓</text>
+        <text x="290" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b91c1c">TOP: vᵧ = 0, speed ≠ 0!</text>
+        <!-- Max height dashed line -->
+        <line x1="290" y1="60" x2="290" y2="150" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text x="282" y="126" text-anchor="end" font-size="13.5" font-weight="700" fill="#b45309">H</text>
+        <!-- Range bracket -->
+        <line x1="60" y1="178" x2="520" y2="178" stroke="#1e3a8a" stroke-width="1.5"/>
+        <text x="290" y="174" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">Range R = uₓ · T</text>
+      </svg>
+    </div>
+
+    <div class="flow equal">
+      <div class="zone">
+        <div class="doodle-box green">
+          <strong>Horizontal ($x$): $a_x = 0$</strong><br/>
+          $v_x = u\cos\theta$ &nbsp;(never changes!)<br/>
+          $x = (u\cos\theta)\,t$
+        </div>
+      </div>
+      <div class="zone">
+        <div class="doodle-box amber">
+          <strong>Vertical ($y$): $a_y = -g$</strong><br/>
+          $v_y = u\sin\theta - gt$<br/>
+          $y = (u\sin\theta)\,t - \frac{1}{2}gt^2$
+        </div>
+      </div>
+    </div>
+
+    <div class="doodle-box" style="margin:6px 0 10px;text-align:center">
+      <span class="hl-y"><strong>Time of flight</strong> $T = \dfrac{2u\sin\theta}{g}$</span> &nbsp;&nbsp;|&nbsp;&nbsp;
+      <span class="hl-b"><strong>Max Height</strong> $H = \dfrac{u^2\sin^2\theta}{2g}$</span> &nbsp;&nbsp;|&nbsp;&nbsp;
+      <span class="hl-g"><strong>Range</strong> $R = \dfrac{u^2\sin 2\theta}{g}$</span>
+    </div>
+    <p style="margin:2px 0 6px;font-size:15px">
+      <strong>Fun facts:</strong> &nbsp;• Max range at <span class="hl-y">$\theta = 45^\circ$</span> &nbsp;• Same range for $\theta$ &amp; $(90^\circ - \theta)$ (e.g. $30^\circ$ &amp; $60^\circ$) &nbsp;• Ratio $H/R = \frac{1}{4}\tan\theta$!
+    </p>
+
+    <hr class="arrow-divider"/>
+
+    <!-- Bottom half: Relative Velocity & UCM -->
+    <div class="flow equal">
+      <div class="zone">
+        <h2 class="amber">6. River-Boat &amp; Rain</h2>
+        <div class="doodle-box amber">
+          $$\vec{v}_{AB} = \vec{v}_A - \vec{v}_B$$
+          <span style="font-size:14px;color:#475569"><em>“flip observer B and add to A!”</em></span>
+        </div>
+        <ul class="mini-list">
+          <li><strong>Shortest time across river:</strong> aim straight across ($90^\circ$)! $t_{\min} = d / v_b$, drift $= v_r \cdot t_{\min}$.</li>
+          <li><strong>Shortest path (zero drift):</strong> angle upstream so $v_b\sin\theta = v_r$ (only if $v_b &gt; v_r$).</li>
+          <li><strong>Rain-umbrella:</strong> $\vec{v}_{r,\text{man}} = \vec{v}_r - \vec{v}_m$ → tilt umbrella into $\vec{v}_{r,\text{man}}$.</li>
+        </ul>
+      </div>
+
+      <div class="zone">
+        <h2 class="red">7. Uniform Circular Motion</h2>
+        <p style="margin:2px 0 4px">Speed $v$ stays constant, <em>direction keeps turning</em> → inward pull!</p>
+        <div class="doodle-box red">
+          $$a_c = \frac{v^2}{r} = \omega^2 r \qquad (\text{always toward center!})$$
+          $$v = \omega r, \qquad \omega = \frac{2\pi}{T} = 2\pi f$$
+        </div>
+        <div class="margin-note">
+          At every instant:<br/>
+          $\vec{v} \perp \vec{a}_c$ (tangent vs inward!)
+        </div>
+      </div>
+    </div>
+
+    <hr class="arrow-divider"/>
+
+    <!-- 3 quick self-check triggers -->
+    <div style="font-size:15px">
+      <strong>Quick Copy-to-Paper Checklist:</strong> &nbsp;
+      ☐ Draw big arrows with color &nbsp; ☐ Put θ touching = cos next to every vector &nbsp; ☐ Box $T, H, R$ together &nbsp; ☐ Circle $\vec{v}_{AB} = \vec{v}_A - \vec{v}_B$
+    </div>
+
+    <div class="bl-strip">
+      <strong>Stage 5 · Live Vault Backlinks:</strong>
+      <div id="bl" style="margin-top:5px">Loading connected chapters…</div>
+    </div>
+  </section>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
+          throwOnError: false,
+        });
+      }
+      try {
+        const res = await fetch('../data/notes/11e6bdac91a0.json');
+        if (res.ok) {
+          const data = await res.json();
+          const bl = data.backlinks || [];
+          document.getElementById('bl').innerHTML = bl.length
+            ? bl.map((b) => '<a class="bl-pill" href="../#/note/' + b.id + '">' + b.title + '</a>').join('')
+            : 'No backlinks found.';
+        }
+      } catch {
+        document.getElementById('bl').textContent = 'Backlinks unavailable.';
+      }
+    });
+  </script>
+</body>
+</html>

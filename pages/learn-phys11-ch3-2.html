@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 3.2–3.3 · 2D Kinematics &amp; Projectile Motion (Zero-Gap Guide)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #e5e7eb; color: #111827;
+      font-family: "Georgia", "Cambria", serif; line-height: 1.72;
+      padding-bottom: 80px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
+      border-bottom: 1px solid #cbd5e1; padding: 10px 22px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; font-size: 12.2px;
+    }
+    .topbar a {
+      text-decoration: none; color: #334155; padding: 5px 10px;
+      border: 1px solid #cbd5e1; border-radius: 7px; background: #fff;
+    }
+    .topbar a.active { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; font-weight: 600; }
+    .topbar a:hover { background: #f8fafc; }
+    .sheet {
+      width: 210mm; max-width: calc(100% - 28px); margin: 26px auto;
+      background: #ffffff; padding: 48px 56px 52px;
+      border: 1px solid #e2e8f0; border-radius: 3px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05), 0 16px 36px rgba(0,0,0,0.09);
+    }
+    .sheet-head {
+      display: flex; justify-content: space-between;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #64748b; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 22px;
+    }
+    .sheet-foot {
+      display: flex; justify-content: space-between;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 11px; color: #94a3b8; border-top: 1px solid #e2e8f0;
+      padding-top: 10px; margin-top: 30px;
+    }
+    .kicker {
+      font-family: -apple-system, sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: #047857; margin-bottom: 6px;
+    }
+    h1 { font-size: 31px; line-height: 1.18; margin: 0 0 10px; color: #0f172a; }
+    .lead { font-size: 16px; color: #475569; font-style: italic; margin: 0 0 22px; padding-bottom: 16px; border-bottom: 2px solid #0f172a; }
+    .stage-tag {
+      display: inline-block; font-family: -apple-system, sans-serif;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe;
+      padding: 3px 10px; border-radius: 999px; margin: 8px 0 8px;
+    }
+    .stage-tag.green { color: #065f46; background: #ecfdf5; border-color: #a7f3d0; }
+    .stage-tag.amber { color: #92400e; background: #fffbeb; border-color: #fde68a; }
+    h2 { font-family: -apple-system, sans-serif; font-size: 20px; margin: 6px 0 12px; color: #0f172a; }
+    h3 { font-family: -apple-system, sans-serif; font-size: 15px; margin: 22px 0 8px; color: #1e3a8a; }
+    p { font-size: 14.6px; margin: 0 0 12px; }
+    .math-line {
+      margin: 12px 0; padding: 10px 16px; background: #f8fafc;
+      border-left: 3px solid #1e3a8a; font-size: 14.6px; overflow-x: auto;
+    }
+    .think {
+      margin: 14px 0; padding: 13px 17px;
+      border-left: 3px solid #047857; background: #f0fdf4;
+      font-family: -apple-system, sans-serif; font-size: 13px; line-height: 1.62; color: #064e3b;
+    }
+    .trap {
+      margin: 12px 0; padding: 11px 15px;
+      border-left: 3px solid #b45309; background: #fffbeb;
+      font-family: -apple-system, sans-serif; font-size: 13px; line-height: 1.56; color: #451a03;
+    }
+    .step-box {
+      margin: 14px 0; padding: 13px 16px;
+      border: 1px solid #cbd5e1; border-radius: 6px; background: #fcfdff; font-size: 13.8px;
+    }
+    .step-box .st {
+      font-family: -apple-system, sans-serif; font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; color: #475569; margin-bottom: 6px;
+    }
+    .step-row { display: grid; grid-template-columns: 72px 1fr; gap: 10px; padding: 5px 0; border-bottom: 1px dashed #e2e8f0; }
+    .step-row:last-child { border-bottom: none; }
+    .step-b { font-family: -apple-system, sans-serif; font-size: 11px; font-weight: 700; color: #1e3a8a; background: #eff6ff; border-radius: 4px; padding: 2px 6px; text-align: center; height: fit-content; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+    .card { border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px 14px; background: #fcfdff; font-family: -apple-system, sans-serif; font-size: 13px; }
+    .card strong { color: #0f172a; }
+    details.pause {
+      margin: 11px 0; border: 1px solid #cbd5e1; border-radius: 7px; padding: 9px 14px;
+      background: #fafafa; font-family: -apple-system, sans-serif; font-size: 13.2px;
+    }
+    details.pause summary { cursor: pointer; font-weight: 600; color: #0f172a; }
+    details.pause .ans { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; color: #334155; line-height: 1.58; }
+    .fig { margin: 18px 0; text-align: center; }
+    .fig svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .figcap { font-family: -apple-system, sans-serif; font-size: 11.8px; color: #64748b; margin-top: 6px; }
+    .bl-pill {
+      display: inline-block; font-family: -apple-system, sans-serif; font-size: 11px;
+      color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe;
+      padding: 2px 8px; border-radius: 5px; text-decoration: none; margin: 2px 4px 0 0;
+    }
+    @media (max-width: 720px) { .sheet { padding: 26px 20px; } .two-col { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="topbar"><a href="../#/" style="text-decoration:none;background:#0f172a;color:#fff;padding:5px 10px;border-radius:7px;font-weight:700;font-family:-apple-system,sans-serif;font-size:12px">← NCERT Atlas</a>
+    <div><strong>Class 11 Physics · Ch 3</strong> — Zero-Gap Flow</div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap">
+      <a href="./blueprint-phys11-ch3.html">0. Zero-Gap Map</a>
+      <a href="./learn-phys11-ch3-1.html">1a. Lesson 3.1 (Vectors)</a>
+      <a class="active" href="./learn-phys11-ch3-2.html">1b. Lesson 3.2–3.3 (Projectiles)</a>
+      <a href="./notes-phys11-ch3.html">2. Paper Notes</a>
+      <a href="./textbook-phys11-ch3.html">3. Textbook</a>
+      <a href="../#/note/11e6bdac91a0">4. Vault Note</a>
+    </div>
+  </div>
+
+  <!-- ==================== SHEET 1: STAGE 0 & BRIDGE ==================== -->
+  <article class="sheet">
+    <div class="sheet-head">
+      <span>Class 11 Physics · Chapter 3 · Units 3.2 &amp; 3.3</span>
+      <span>Zero-Gap Guide · Sheet 1 of 5</span>
+    </div>
+    <div class="kicker">First-Principles Continuation from Lesson 3.1 &nbsp;·&nbsp; Zero Skipped Steps</div>
+    <h1>2D Kinematics &amp; Projectile Motion</h1>
+    <p class="lead">Every curved flight—a cricket six, a water fountain, a cannonball—is secretly just two dead-simple straight-line motions running simultaneously on the exact same stopwatch $t$.</p>
+
+    <div class="stage-tag">Stage 0 · 4-Check Prerequisite Audit</div>
+    <h2>Verify these 4 tools before starting</h2>
+    <details class="pause">
+      <summary>P1 (From Lesson 3.1): Split launch velocity $u$ at angle $\theta$ above the ground into $(u_x, u_y)$.</summary>
+      <div class="ans">$u_x = u\cos\theta$ (horizontal, touching $\theta$) and $u_y = u\sin\theta$ (vertical, across from $\theta$).</div>
+    </details>
+    <details class="pause">
+      <summary>P2 (From Ch 2): Recall the 3 constant-acceleration equations for 1D motion.</summary>
+      <div class="ans">$v = u + at$, &nbsp; $s = ut + \frac{1}{2}at^2$, &nbsp; $v^2 = u^2 + 2as$.</div>
+    </details>
+    <details class="pause">
+      <summary>P3 (Trig identity): Simplify $2\sin\theta\cos\theta$.</summary>
+      <div class="ans">$2\sin\theta\cos\theta = \sin 2\theta$. (This exact identity produces the horizontal Range formula!)</div>
+    </details>
+    <details class="pause">
+      <summary>P4 (Free fall intuition): A ball tossed straight up at $u_y = 20\text{ m/s}$ ($g = 10\text{ m/s}^2$). When does it stop rising?</summary>
+      <div class="ans">At the top, $v_y = 0 \implies 0 = 20 - 10t \implies t = 2\text{ s}$. Full round trip $= 2 \times 2 = 4\text{ s}$.</div>
+    </details>
+
+    <div class="stage-tag">Stage 1 · Step 2.1 — Instantaneous Vectors on One Clock</div>
+    <h2>Position, Velocity &amp; Acceleration Split Cleanly</h2>
+    <p>In Lesson 3.1 we wrote position as $\vec{r}(t) = x(t)\hat{\imath} + y(t)\hat{\jmath}$. Because $\hat{\imath}$ and $\hat{\jmath}$ never change direction, taking derivatives (or changes) splits automatically:</p>
+    <div class="math-line">
+      $$\vec{v}(t) = \frac{d\vec{r}}{dt} = v_x\hat{\imath} + v_y\hat{\jmath}, \qquad \vec{a}(t) = \frac{d\vec{v}}{dt} = a_x\hat{\imath} + a_y\hat{\jmath}$$
+    </div>
+    <p>That single line is the <strong>Independence Theorem</strong>: whatever happens along $x$ <em>cannot</em> affect $y$, and whatever happens along $y$ <em>cannot</em> affect $x$. The only number they share is <strong>time $t$</strong>.</p>
+
+    <div class="fig">
+      <svg viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,sans-serif">
+        <rect x="20" y="14" width="560" height="148" rx="6" fill="#fcfdff" stroke="#e2e8f0"/>
+        <line x1="60" y1="32" x2="60" y2="144" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4,3"/>
+        <line x1="60" y1="144" x2="540" y2="144" stroke="#334155" stroke-width="1.8"/>
+        <!-- Dropped ball snapshots -->
+        <circle cx="80" cy="40" r="6" fill="#b45309"/>
+        <circle cx="80" cy="54" r="6" fill="#b45309" opacity="0.85"/>
+        <circle cx="80" cy="80" r="6" fill="#b45309" opacity="0.75"/>
+        <circle cx="80" cy="118" r="6" fill="#b45309" opacity="0.65"/>
+        <text x="80" y="158" text-anchor="middle" font-size="10.5" fill="#b45309" font-weight="600">Dropped (uₓ = 0)</text>
+        <!-- Thrown ball snapshots (EXACT same y at every t!) -->
+        <path d="M 80 40 Q 250 40 380 144" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="80" y1="40" x2="360" y2="40" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+        <line x1="80" y1="54" x2="360" y2="54" stroke="#cbd5e1" stroke-dasharray="2,2"/>
+        <line x1="80" y1="80" x2="360" y2="80" stroke="#cbd5e1" stroke-dasharray="2,2"/>
+        <line x1="80" y1="118" x2="360" y2="118" stroke="#cbd5e1" stroke-dasharray="2,2"/>
+        <circle cx="80" cy="40" r="6" fill="#1e3a8a"/>
+        <circle cx="155" cy="54" r="6" fill="#1e3a8a"/>
+        <circle cx="230" cy="80" r="6" fill="#1e3a8a"/>
+        <circle cx="305" cy="118" r="6" fill="#1e3a8a"/>
+        <text x="155" y="34" text-anchor="middle" font-size="10" fill="#047857" font-weight="600">t=1</text>
+        <text x="230" y="34" text-anchor="middle" font-size="10" fill="#047857" font-weight="600">t=2</text>
+        <text x="305" y="34" text-anchor="middle" font-size="10" fill="#047857" font-weight="600">t=3</text>
+        <text x="455" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Exact same height y</text>
+        <text x="455" y="94" text-anchor="middle" font-size="11.5" fill="#475569">at every single tick t!</text>
+        <text x="455" y="114" text-anchor="middle" font-size="11" fill="#047857">Equal horizontal spacing (vₓ const)</text>
+      </svg>
+      <div class="figcap"><strong>Both balls hit the floor at the exact same instant.</strong> Horizontal speed never delays vertical gravity!</div>
+    </div>
+
+    <div class="sheet-foot">
+      <span>Next: Turn On Gravity → Derive the Parabolic Path &amp; T, H, R</span>
+      <span>Page 1 of 5</span>
+    </div>
+  </article>
+
+  <!-- ==================== SHEET 2: EQUATIONS + PARABOLA ==================== -->
+  <article class="sheet">
+    <div class="sheet-head">
+      <span>Stage 1 · Steps 2.3–2.4 · Gravity On &amp; Trajectory</span>
+      <span>Sheet 2 of 5</span>
+    </div>
+
+    <h2>Turn On Gravity: Only $a_x = 0$ and $a_y = -g$</h2>
+    <p>Ignore air resistance. Once the ball leaves your hand, the <em>only</em> force acting on it is gravity straight downward. That gives us the two cleanest 1D worlds imaginable:</p>
+    <div class="two-col">
+      <div class="card" style="border-top:3px solid #047857">
+        <strong>Horizontal World ($x$-axis)</strong><br/>
+        $a_x = 0$ (no sideways force!)<br/>
+        $v_x(t) = u\cos\theta$ <em>(constant forever)</em><br/>
+        $$x(t) = (u\cos\theta)\,t$$
+      </div>
+      <div class="card" style="border-top:3px solid #b45309">
+        <strong>Vertical World ($y$-axis)</strong><br/>
+        $a_y = -g$ (gravity pulls down)<br/>
+        $v_y(t) = u\sin\theta - gt$<br/>
+        $$y(t) = (u\sin\theta)\,t - \frac{1}{2}gt^2$$
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="st">Zero-Skip Proof: Why Is the Path Always a Parabola?</div>
+      <div class="step-row"><span class="step-b">Step 1</span><div>Eliminate the clock $t$ by solving the easy $x$ equation: $t = \dfrac{x}{u\cos\theta}$.</div></div>
+      <div class="step-row"><span class="step-b">Step 2</span><div>Plug that exact $t$ into the $y$ equation:
+        $$y = (u\sin\theta)\!\left(\frac{x}{u\cos\theta}\right) - \frac{1}{2}g\!\left(\frac{x}{u\cos\theta}\right)^2$$</div></div>
+      <div class="step-row"><span class="step-b">Step 3</span><div>Cancel $u$ and recognize $\dfrac{\sin\theta}{\cos\theta} = \tan\theta$:
+        $$y(x) = x\tan\theta - \frac{g x^2}{2u^2\cos^2\theta}$$</div></div>
+      <div class="step-row"><span class="step-b">Check</span><div>It has the exact form $y = bx - ax^2$ (negative quadratic) — which is a <strong>downward-opening parabola</strong>!</div></div>
+    </div>
+
+    <div class="fig">
+      <svg viewBox="0 0 600 185" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,sans-serif">
+        <defs>
+          <marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1e3a8a"/></marker>
+          <marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#047857"/></marker>
+          <marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#b91c1c"/></marker>
+        </defs>
+        <line x1="30" y1="150" x2="570" y2="150" stroke="#334155" stroke-width="1.8"/>
+        <path d="M 60 150 Q 290 -24 520 150" fill="none" stroke="#1e3a8a" stroke-width="2.6"/>
+        <line x1="60" y1="150" x2="128" y2="96" stroke="#1e3a8a" stroke-width="2.4" marker-end="url(#arB)"/>
+        <line x1="60" y1="150" x2="124" y2="150" stroke="#047857" stroke-width="2" marker-end="url(#arG)"/>
+        <text x="90" y="168" font-size="11.5" fill="#047857" font-weight="600">uₓ = u cos θ</text>
+        <text x="72" y="116" font-size="12" font-weight="700" fill="#1e3a8a">u</text>
+        <!-- Apex -->
+        <circle cx="290" cy="63" r="4.5" fill="#b91c1c"/>
+        <line x1="290" y1="63" x2="350" y2="63" stroke="#047857" stroke-width="2.2" marker-end="url(#arG)"/>
+        <line x1="290" y1="63" x2="290" y2="100" stroke="#b91c1c" stroke-width="2" marker-end="url(#arR)"/>
+        <text x="356" y="67" font-size="11.5" fill="#047857" font-weight="600">v = u cos θ (min speed!)</text>
+        <text x="298" y="92" font-size="11" fill="#b91c1c" font-weight="600">a = g ↓</text>
+        <text x="290" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Apex: vᵧ = 0 (NOT v = 0!)</text>
+        <line x1="290" y1="63" x2="290" y2="150" stroke="#94a3b8" stroke-dasharray="4,3"/>
+        <text x="282" y="120" text-anchor="end" font-size="12" font-weight="700" fill="#b45309">H</text>
+        <text x="290" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Horizontal Range R</text>
+      </svg>
+    </div>
+
+    <div class="sheet-foot">
+      <span>Next: Zero-Skip Derivations of T, H, R &amp; Symmetry Laws</span>
+      <span>Page 2 of 5</span>
+    </div>
+  </article>
+
+  <!-- ==================== SHEET 3: T, H, R DERIVATIONS ==================== -->
+  <article class="sheet">
+    <div class="sheet-head">
+      <span>Stage 1 · Unit 3.3 · Exact Derivations of T, H, and R</span>
+      <span>Sheet 3 of 5</span>
+    </div>
+
+    <h2>Three Formulas — Zero Memorizing Required</h2>
+    <p>Each of the three famous formulas comes from asking <strong>one plain-English question</strong> about the vertical/horizontal equations:</p>
+
+    <div class="step-box">
+      <div class="st">1. Time of Flight $T$ — “When does it come back to the ground ($y = 0$)?”</div>
+      <div class="step-row"><span class="step-b">Set $y=0$</span><div>$(u\sin\theta)\,T - \frac{1}{2}gT^2 = 0 \implies T\!\left(u\sin\theta - \frac{1}{2}gT\right) = 0$.</div></div>
+      <div class="step-row"><span class="step-b">Solve</span><div>$T = 0$ is launch; the landing root is: $$T = \frac{2u\sin\theta}{g}$$</div></div>
+    </div>
+
+    <div class="step-box">
+      <div class="st">2. Maximum Height $H$ — “Where does it stop climbing ($v_y = 0$)?”</div>
+      <div class="step-row"><span class="step-b">Use $v_y^2$</span><div>$v_y^2 = u_y^2 - 2gH$. At the apex $v_y = 0$: $0 = (u\sin\theta)^2 - 2gH$.</div></div>
+      <div class="step-row"><span class="step-b">Solve</span><div>$$H = \frac{u^2\sin^2\theta}{2g}$$</div></div>
+    </div>
+
+    <div class="step-box">
+      <div class="st">3. Horizontal Range $R$ — “How far sideways does it glide during time $T$?”</div>
+      <div class="step-row"><span class="step-b">Multiply</span><div>$R = u_x \cdot T = (u\cos\theta)\cdot\dfrac{2u\sin\theta}{g} = \dfrac{u^2(2\sin\theta\cos\theta)}{g}$.</div></div>
+      <div class="step-row"><span class="step-b">Identity</span><div>Using $2\sin\theta\cos\theta = \sin 2\theta$: $$R = \frac{u^2\sin 2\theta}{g}$$</div></div>
+    </div>
+
+    <h3>Three Instant Symmetry Consequences (Exam Gold!)</h3>
+    <div class="think">
+      • <strong>Max range angle:</strong> $\sin 2\theta$ peaks at $1$ when $2\theta = 90^\circ \implies \mathbf{\theta = 45^\circ}$, giving $R_{\max} = \dfrac{u^2}{g}$.<br/>
+      • <strong>Twin angles, same range:</strong> Replacing $\theta$ with $(90^\circ - \theta)$ turns $\sin 2\theta$ into $\sin(180^\circ - 2\theta) = \sin 2\theta$. So <strong>$30^\circ$ and $60^\circ$</strong> land at the exact same spot!<br/>
+      • <strong>Height–Range ratio:</strong> $\dfrac{H}{R} = \dfrac{\sin^2\theta / 2}{2\sin\theta\cos\theta} = \mathbf{\dfrac{1}{4}\tan\theta}$ (independent of $u$ and $g$!).
+    </div>
+
+    <div class="sheet-foot">
+      <span>Next: Guided Examples + 4 Progressive Practice Problems</span>
+      <span>Page 3 of 5</span>
+    </div>
+  </article>
+
+  <!-- ==================== SHEET 4: STAGE 2 PRACTICE LAB ==================== -->
+  <article class="sheet">
+    <div class="sheet-head">
+      <span>Stage 2 · Thinking-Out-Loud Practice Lab</span>
+      <span>Sheet 4 of 5</span>
+    </div>
+
+    <div class="stage-tag green">Stage 2 · 2 Guided Examples + 4 Independent Tries</div>
+    <h2>Guided Example 1 · Ground-to-Ground Kick</h2>
+    <p>A football is kicked at $u = 20\text{ m/s}$ at $30^\circ$ above level ground ($g = 10\text{ m/s}^2$). Find $T$, $H$, $R$, and the speed at the highest point.</p>
+    <div class="think">
+      1. <em>Always split first:</em> $u_x = 20\cos 30^\circ = 10\sqrt{3}\text{ m/s}$, &nbsp; $u_y = 20\sin 30^\circ = 10\text{ m/s}$.<br/>
+      2. <em>Time to apex &amp; total $T$:</em> $t_{\text{up}} = \frac{10}{10} = 1\text{ s} \implies T = 2\text{ s}$.<br/>
+      3. <em>Max height $H$:</em> $H = \frac{u_y^2}{2g} = \frac{100}{20} = \mathbf{5\text{ m}}$.<br/>
+      4. <em>Range $R$:</em> $R = u_x \cdot T = 10\sqrt{3} \times 2 = \mathbf{20\sqrt{3} \approx 34.6\text{ m}}$.<br/>
+      5. <em>Speed at apex:</em> $v_y = 0$, so $v = u_x = \mathbf{10\sqrt{3} \approx 17.3\text{ m/s}}$ (NOT zero!).
+    </div>
+
+    <h2>Guided Example 2 · Horizontal Throw from a Cliff (Case B)</h2>
+    <p>A stone is thrown <strong>horizontally</strong> at $10\text{ m/s}$ off a $45\text{ m}$ tall cliff ($g = 10\text{ m/s}^2$). How long does it fall, and how far from the base does it land?</p>
+    <div class="think">
+      <em>Do NOT use the ground-to-ground $T, H, R$ formulas here!</em> Just return to the raw $x$ and $y$ equations:<br/>
+      • Initial: $u_x = 10\text{ m/s}$, &nbsp; $u_y = 0\text{ m/s}$ (pure horizontal!).<br/>
+      • Vertical drop: $45 = 0 + \frac{1}{2}(10)t^2 \implies t^2 = 9 \implies \mathbf{t = 3\text{ s}}$.<br/>
+      • Horizontal travel during those $3\text{ s}$: $x = u_x \cdot t = 10 \times 3 = \mathbf{30\text{ m}}$.
+    </div>
+
+    <h3>Now You Try (4 Progressive Problems)</h3>
+    <details class="pause">
+      <summary>1. [Easy] Two balls are launched at the same speed: one at $35^\circ$, one at $55^\circ$. Which travels farther horizontally?</summary>
+      <div class="ans"><strong>Exact same range!</strong> Because $35^\circ + 55^\circ = 90^\circ$ (complementary angles give $\sin 70^\circ = \sin 110^\circ$). The $55^\circ$ ball goes higher and stays airborne longer.</div>
+    </details>
+    <details class="pause">
+      <summary>2. [Easy] At what launch angle does a projectile satisfy $H = R$?</summary>
+      <div class="ans">Use $H/R = \frac{1}{4}\tan\theta = 1 \implies \tan\theta = 4 \implies \mathbf{\theta = \tan^{-1}(4) \approx 76^\circ}$.</div>
+    </details>
+    <details class="pause">
+      <summary>3. [Medium] A ball leaves the ground at $u = 25\text{ m/s}$ at $53^\circ$ ($\sin 53^\circ = 4/5, \cos 53^\circ = 3/5, g = 10$). Find $T, H, R$.</summary>
+      <div class="ans">$u_x = 15\text{ m/s}$, $u_y = 20\text{ m/s}$.<br/>$T = 2(20)/10 = \mathbf{4\text{ s}}$, &nbsp; $H = 20^2/20 = \mathbf{20\text{ m}}$, &nbsp; $R = 15 \times 4 = \mathbf{60\text{ m}}$.</div>
+    </details>
+    <details class="pause">
+      <summary>4. [Challenge] A ball is fired at $u_x = 12\text{ m/s}, u_y = 16\text{ m/s}$ ($g = 10$). What is its speed at $t = 2\text{ s}$?</summary>
+      <div class="ans">$v_x = 12\text{ m/s}$ (unchanged). $v_y = 16 - 10(2) = -4\text{ m/s}$ (heading downward!).<br/>Speed $= \sqrt{12^2 + (-4)^2} = \sqrt{144 + 16} = \sqrt{160} = \mathbf{4\sqrt{10} \approx 12.6\text{ m/s}}$.</div>
+    </details>
+
+    <div class="sheet-foot">
+      <span>Next: Stage 3 Traps &amp; Live Stage 5 Vault Backlinks</span>
+      <span>Page 4 of 5</span>
+    </div>
+  </article>
+
+  <!-- ==================== SHEET 5: STAGE 3 TRAPS + BACKLINKS ==================== -->
+  <article class="sheet">
+    <div class="sheet-head">
+      <span>Stage 3–5 · Stress-Test Traps &amp; Connections</span>
+      <span>Sheet 5 of 5</span>
+    </div>
+
+    <div class="stage-tag amber">Stage 3 · 4 Classic Projectile Traps</div>
+    <h2>Check These Before Calling It Mastered</h2>
+    <div class="trap"><strong>Trap 1 — Saying “velocity is zero at the highest point.”</strong><br/>Only <em>vertical</em> velocity $v_y = 0$. The ball is still cruising sideways at $v_x = u\cos\theta$!</div>
+    <div class="trap"><strong>Trap 2 — Saying “acceleration is zero at the highest point.”</strong><br/>Gravity never turns off! At the apex, $\vec{a} = g$ straight downward (and $\vec{v} \perp \vec{a}$).</div>
+    <div class="trap"><strong>Trap 3 — Using ground-to-ground $T, H, R$ formulas on a cliff problem.</strong><br/>Those shortcuts assume launch height = landing height. On cliffs/roofs, always start from $x = u_x t$ and $y = u_y t - \frac{1}{2}gt^2$.</div>
+    <div class="trap"><strong>Trap 4 — Forgetting to keep the minus sign on $v_y$ after the apex.</strong><br/>On the way down, $v_y &lt; 0$. Always check whether the clock $t$ is before or after $t_{\text{up}} = u_y / g$.</div>
+
+    <div style="margin-top:24px;padding-top:14px;border-top:1px solid #e2e8f0;font-family:-apple-system,sans-serif;font-size:12px;color:#64748b">
+      <strong>Stage 5 · Live Vault Backlinks:</strong>
+      <div id="bl" style="margin-top:6px">Loading connected chapters…</div>
+    </div>
+  </article>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
+          throwOnError: false,
+        });
+      }
+      try {
+        const res = await fetch('../data/notes/11e6bdac91a0.json');
+        if (res.ok) {
+          const data = await res.json();
+          document.getElementById('bl').innerHTML = (data.backlinks || [])
+            .map((b) => '<a class="bl-pill" href="../#/note/' + b.id + '">' + b.title + '</a>')
+            .join('');
+        }
+      } catch {}
+    });
+  </script>
+</body>
+</html>

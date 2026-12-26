@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NCERT Atlas · Class 6 → 12 Connected Study System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span class="brand-mark">A</span>
+      <span>NCERT <strong>Atlas</strong></span>
+    </a>
+
+    <nav class="nav" id="mainNav">
+      <a href="#/" data-route="home">Dashboard</a>
+      <a href="#/library" data-route="library">Library</a>
+      <a href="#/chapter-graph" data-route="chapter-graph">Chapter Graph</a>
+      <a href="#/topic-graph" data-route="topic-graph">Topic Graph</a>
+      <a href="./pages/learn-phys11-ch3-1.html" class="nav-accent">Guided Lab (Ch 3)</a>
+    </nav>
+
+    <div class="top-right">
+      <button class="search-trigger" id="searchBtn" title="Search everything (⌘K)">
+        <span>Search 309 notes &amp; 1,237 topics…</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" title="Toggle Dark/Light">◐</button>
+    </div>
+  </header>
+
+  <main id="app" class="app"></main>
+
+  <!-- Global Search Modal (⌘K) -->
+  <div class="modal-backdrop" id="searchModal">
+    <div class="search-modal">
+      <div class="sm-head">
+        <input id="smInput" type="search" placeholder="Search any chapter, concept, or sub-topic…" autocomplete="off" />
+        <button class="icon-btn" id="smClose">✕</button>
+      </div>
+      <div class="sm-results" id="smResults"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Diagram Lightbox -->
+  <div id="diagModal">
+    <div class="dm-bar">
+      <strong>Diagram Viewer</strong>
+      <div>
+        <button id="dmOut">−</button>
+        <button id="dmRst">Fit</button>
+        <button id="dmIn">+</button>
+        <button id="dmClose" class="dm-close">✕ Close</button>
+      </div>
+    </div>
+    <div class="dm-body" id="dmBody">
+      <div class="dm-inner" id="dmInner"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

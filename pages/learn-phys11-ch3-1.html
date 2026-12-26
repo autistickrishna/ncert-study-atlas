@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 3.1 · Vectors &amp; Why 2D Motion Breaks 1D Rules (Full First-Principles Guide)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #e5e7eb; color: #111827;
+      font-family: "Georgia", "Cambria", serif; line-height: 1.72;
+      padding-bottom: 80px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
+      border-bottom: 1px solid #cbd5e1; padding: 10px 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; font-size: 12.5px;
+    }
+    .topbar a {
+      text-decoration: none; color: #334155; padding: 5px 11px;
+      border: 1px solid #cbd5e1; border-radius: 7px; background: #fff;
+    }
+    .topbar a.active { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; font-weight: 600; }
+    .topbar a:hover { background: #f8fafc; }
+    .sheet {
+      width: 210mm; max-width: calc(100% - 28px); margin: 26px auto;
+      background: #ffffff; padding: 50px 58px 54px;
+      border: 1px solid #e2e8f0; border-radius: 3px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05), 0 16px 36px rgba(0,0,0,0.09);
+    }
+    .sheet-head {
+      display: flex; justify-content: space-between;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #64748b; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 24px;
+    }
+    .sheet-foot {
+      display: flex; justify-content: space-between;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 11px; color: #94a3b8; border-top: 1px solid #e2e8f0;
+      padding-top: 10px; margin-top: 32px;
+    }
+    .kicker {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #b45309; margin-bottom: 6px;
+    }
+    h1 { font-size: 33px; line-height: 1.16; margin: 0 0 10px; color: #0f172a; }
+    .lead {
+      font-size: 16.5px; color: #475569; font-style: italic;
+      margin: 0 0 22px; padding-bottom: 16px; border-bottom: 2px solid #0f172a;
+    }
+    .roadmap-box {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px;
+      padding: 14px 18px; margin: 18px 0 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; font-size: 12.8px;
+    }
+    .roadmap-box strong { color: #0f172a; }
+    .roadmap-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .roadmap-links a {
+      text-decoration: none; color: #1e3a8a; background: #eff6ff;
+      border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 999px; font-size: 11.8px;
+    }
+    .stage-tag {
+      display: inline-block; font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe;
+      padding: 3px 10px; border-radius: 999px; margin: 6px 0 8px;
+    }
+    .stage-tag.green { color: #065f46; background: #ecfdf5; border-color: #a7f3d0; }
+    .stage-tag.amber { color: #92400e; background: #fffbeb; border-color: #fde68a; }
+    .stage-tag.slate { color: #334155; background: #f1f5f9; border-color: #cbd5e1; }
+    h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 21px; margin: 4px 0 12px; color: #0f172a; line-height: 1.28;
+    }
+    h3 {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 15px; margin: 24px 0 8px; color: #1e3a8a;
+      display: flex; align-items: baseline; gap: 8px;
+    }
+    h3 .num { color: #b45309; font-weight: 800; }
+    p { font-size: 14.8px; margin: 0 0 13px; }
+    ul, ol { font-size: 14.4px; margin: 6px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .math-line {
+      margin: 14px 0; padding: 11px 18px; background: #f8fafc;
+      border-left: 3px solid #1e3a8a; font-size: 14.8px; overflow-x: auto;
+    }
+    .intuition {
+      margin: 16px 0; padding: 12px 16px;
+      border-left: 3px solid #6366f1; background: #eef2ff;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 13.2px; line-height: 1.55; color: #1e1b4b;
+    }
+    .think {
+      margin: 16px 0; padding: 14px 18px;
+      border-left: 3px solid #047857; background: #f0fdf4;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 13.2px; line-height: 1.62; color: #064e3b;
+    }
+    .trap {
+      margin: 14px 0; padding: 12px 16px;
+      border-left: 3px solid #b45309; background: #fffbeb;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 13.2px; line-height: 1.58; color: #451a03;
+    }
+    .step-box {
+      margin: 16px 0; padding: 14px 18px;
+      border: 1px solid #cbd5e1; border-radius: 6px; background: #fcfdff;
+      font-size: 14px;
+    }
+    .step-box .step-title {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: #475569; margin-bottom: 8px;
+    }
+    .step-row {
+      display: grid; grid-template-columns: 74px 1fr; gap: 10px;
+      padding: 6px 0; border-bottom: 1px dashed #e2e8f0; align-items: start;
+    }
+    .step-row:last-child { border-bottom: none; }
+    .step-badge {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 11px; font-weight: 700; color: #1e3a8a;
+      background: #eff6ff; border-radius: 4px; padding: 2px 6px; text-align: center;
+    }
+    details.pause {
+      margin: 12px 0; border: 1px solid #cbd5e1; border-radius: 7px;
+      padding: 10px 14px; background: #fafafa;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; font-size: 13.4px;
+    }
+    details.pause summary { cursor: pointer; font-weight: 600; color: #0f172a; line-height: 1.45; }
+    details.pause .ans {
+      margin-top: 9px; padding-top: 9px; border-top: 1px dashed #cbd5e1;
+      color: #334155; line-height: 1.6;
+    }
+    .level-badge {
+      display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 1px 6px; border-radius: 4px; margin-right: 6px;
+      vertical-align: middle;
+    }
+    .lvl-easy { background: #dcfce7; color: #166534; }
+    .lvl-med { background: #fef3c7; color: #92400e; }
+    .lvl-hard { background: #fee2e2; color: #991b1b; }
+    .fig { margin: 20px 0; text-align: center; }
+    .fig svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .figcap {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 11.8px; color: #64748b; margin-top: 7px; line-height: 1.45;
+    }
+    table.clean {
+      width: 100%; border-collapse: collapse; margin: 14px 0 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; font-size: 12.6px;
+    }
+    table.clean th {
+      border-top: 2px solid #0f172a; border-bottom: 1px solid #0f172a;
+      text-align: left; padding: 8px 10px; font-weight: 700; color: #0f172a; background: #f8fafc;
+    }
+    table.clean td {
+      border-bottom: 1px solid #e2e8f0; padding: 8px 10px; vertical-align: top;
+    }
+    table.clean tr.total td {
+      font-weight: 700; background: #eff6ff; border-top: 1.5px solid #1e3a8a; border-bottom: 2px solid #1e3a8a;
+    }
+    .two-col {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0;
+    }
+    .card {
+      border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px 14px;
+      background: #fcfdff; font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; font-size: 12.8px;
+    }
+    .card h4 { margin: 0 0 6px; font-size: 13px; color: #0f172a; }
+    .next-strip {
+      margin-top: 22px; padding-top: 16px; border-top: 1.5px solid #e2e8f0;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; font-size: 13px;
+    }
+    .next-strip a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
+    .bl-pill {
+      display: inline-block; font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 11.5px; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe;
+      padding: 3px 9px; border-radius: 5px; text-decoration: none; margin: 3px 4px 0 0;
+    }
+    .bl-pill:hover { background: #dbeafe; }
+    .recall-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; font-size: 12px;
+    }
+    .recall-card {
+      border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; background: #f8fafc;
+    }
+    .recall-card strong { display: block; color: #1e3a8a; margin-bottom: 4px; }
+    @media (max-width: 720px) {
+      .sheet { padding: 28px 22px; }
+      .two-col, .recall-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .topbar { display: none; }
+      .sheet { margin: 0; box-shadow: none; border: none; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><a href="../#/" style="text-decoration:none;background:#0f172a;color:#fff;padding:5px 10px;border-radius:7px;font-weight:700;font-family:-apple-system,sans-serif;font-size:12px">← NCERT Atlas</a>
+    <div><strong>Class 11 Physics · Ch 3</strong> — One Connected Flow</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <a href="./blueprint-phys11-ch3.html">0. Zero-Gap Map</a>
+      <a class="active" href="./learn-phys11-ch3-1.html">1a. Lesson 3.1 (Vectors)</a>
+      <a href="./learn-phys11-ch3-2.html">1b. Lesson 3.2–3.3 (Projectiles)</a>
+      <a href="./notes-phys11-ch3.html">2. Paper Notes (Loose)</a>
+      <a href="./textbook-phys11-ch3.html">3. Editorial Textbook</a>
+      <a href="../#/library">4. Excalidraw</a>
+      <a href="../#/note/11e6bdac91a0">5. Vault Note</a>
+    </div>
+  </div>
+
+  <!-- ==================== SHEET 1: ORIENTATION & STAGE 0 ==================== -->
+  <article class="sheet">
+    <div class="sheet-head">
+      <span>Class 11 Physics · Chapter 3 · Lesson 3.1</span>
+      <span>Deep First-Principles Guide · Sheet 1 of 6</span>
+    </div>
+    <div class="kicker">First-Principles Learning Guide &nbsp;·&nbsp; ~35–45 Minutes &nbsp;·&nbsp; Zero Skipped Steps</div>
+    <h1>Vectors &amp; Why 2D Motion Breaks 1D Rules</h1>
+    <p class="lead">Before you ever condense a chapter onto one sheet of paper, you need to build the mental machine slowly from the ground up. This guide walks through every single idea, derivation, mental check, and trap—one calm step at a time.</p>
+
+    <div class="roadmap-box">
+      <strong>What you will master by the end of Lesson 3.1:</strong>
+      <div class="roadmap-links">
+        <a href="#stage0">Stage 0 · 5 Prereq Tools</a>
+        <a href="#s1-1">1.1 Why +/− Dies</a>
+        <a href="#s1-2">1.2 Scalar vs Vector</a>
+        <a href="#s1-3">1.3 Adding Visually + Law of Cosines</a>
+        <a href="#s1-4">1.4 Subtracting (Δv Secret)</a>
+        <a href="#s1-5">1.5 Resolution &amp; 4 Quadrants</a>
+        <a href="#s1-6">1.6 Adding N Vectors</a>
+        <a href="#s1-7">1.7 Bridge to Projectiles</a>
+        <a href="#stage2">Stage 2 · 3 Guided + 6 Practice</a>
+        <a href="#stage3">Stage 3 · 5 Traps &amp; Checks</a>
+      </div>
+    </div>
+
+    <div id="stage0" class="stage-tag">Stage 0 · 5-Minute Prerequisite Warm-Up</div>
+    <h2>Check your five basic tools first</h2>
+    <p>You do <em>not</em> need any fancy Class 11 math to understand vectors. Everything in this chapter is secretly built from five Class 8–10 tools. Try each one in your head, then click to verify.</p>
+
+    <details class="pause">
+      <summary>Tool 1 (Trig): In a right triangle with hypotenuse $H$ and angle $\theta$, which side gets $\cos\theta$ and which gets $\sin\theta$?</summary>
+      <div class="ans">
+        <strong>Adjacent</strong> (the side physically <em>touching</em> angle $\theta$) $= H\cos\theta$.<br/>
+        <strong>Opposite</strong> (the side sitting <em>across</em> from angle $\theta$) $= H\sin\theta$.<br/>
+        And the slope ratio is $\tan\theta = \dfrac{\text{Opposite}}{\text{Adjacent}}$.<br/>
+        <em>Notice we did NOT say "$x$ is always $\cos$"—we said "touching $\theta$ is $\cos$". That habit will save you from the #1 physics exam trap later!</em>
+      </div>
+    </details>
+
+    <details class="pause">
+      <summary>Tool 2 (Pythagoras): What is the hypotenuse of legs $(3, 4)$? What about $(5, 12)$ and $(6, 8)$?</summary>
+      <div class="ans">
+        $\sqrt{3^2 + 4^2} = \sqrt{25} = 5$.<br/>
+        $\sqrt{5^2 + 12^2} = \sqrt{169} = 13$.<br/>
+        $\sqrt{6^2 + 8^2} = \sqrt{100} = 10$ (just twice the $3\text{-}4\text{-}5$ triangle!).
+      </div>
+    </details>
+
+    <details class="pause">
+      <summary>Tool 3 (The Physics Favorite Triangle): Approximate values of $\sin 37^\circ, \cos 37^\circ, \sin 53^\circ, \cos 53^\circ$?</summary>
+      <div class="ans">
+        A $3\text{-}4\text{-}5$ right triangle has angles very close to $37^\circ$ and $53^\circ$:<br/>
+        • Across from the smaller angle ($37^\circ$) is the smaller leg ($3$), so $\sin 37^\circ = \frac{3}{5} = 0.6$, $\cos 37^\circ = \frac{4}{5} = 0.8$, $\tan 37^\circ = \frac{3}{4}$.<br/>
+        • Across from the bigger angle ($53^\circ$) is the bigger leg ($4$), so $\sin 53^\circ = \frac{4}{5} = 0.8$, $\cos 53^\circ = \frac{3}{5} = 0.6$, $\tan 53^\circ = \frac{4}{3}$.
+      </div>
+    </details>
+
+    <details class="pause">
+      <summary>Tool 4 (1D Signed Addition): You walk $+5\text{ m}$ East, then $-2\text{ m}$ West, then $-6\text{ m}$ West. Where are you?</summary>
+      <div class="ans">
+        $+5 + (-2) + (-6) = -3\text{ m}$, meaning $3\text{ m}$ West of your starting point.<br/>
+        In 1D, a single $+$ or $-$ sign carried <em>all</em> the direction information in the universe!
+      </div>
+    </details>
+
+    <details class="pause">
+      <summary>Tool 5 (Class 9 Memory): If you run one complete lap around a $400\text{ m}$ circular track, what are your distance and displacement?</summary>
+      <div class="ans">
+        <strong>Distance</strong> $= 400\text{ m}$ (total ground your shoes touched).<br/>
+        <strong>Displacement</strong> $= 0\text{ m}$ (straight-line gap from start to finish—you ended up right where you started!).
+      </div>
+    </details>
+
+    <div class="intuition">
+      <strong>How to read this guide:</strong> Don’t rush. Pause at every <em>“Pause &amp; Predict”</em> prompt and genuinely commit to a guess before clicking it open. Making a wrong guess and then seeing why it failed wires the concept into your brain 5× faster than passively reading!
+    </div>
+
+    <div class="sheet-foot">
+      <span>Prerequisite Check Complete → Next: Build Vectors from Scratch</span>
+      <span>Page 1</span>
+    </div>
+  </article>
+
+  <!-- ==================== SHEET 2: STAGE 1.1 – 1.3 ==================== -->
+  <article class="sheet">
+    <div class="sheet-head">
+      <span>Stage 1 · Deep First-Principles Build</span>
+      <span>Sheet 2 of 6</span>
+    </div>
+
+    <div id="s1-1" class="stage-tag">Stage 1 · Deep First-Principles Lesson</div>
+    <h3><span class="num">1.1</span> The Puzzle: Why Doesn’t $3 + 4 = 7$ Work Anymore?</h3>
+    <p>Imagine standing in the middle of a giant empty field. You walk <strong>$3\text{ km}$ East</strong>, stop, turn $90^\circ$ to your left, and walk <strong>$4\text{ km}$ North</strong>.</p>
+    <p>If someone asks <em>“How tired are your legs?”</em> (distance), the answer is obviously $3 + 4 = 7\text{ km}$. That never changes, no matter which way you turned.</p>
+    <p>Now ask a completely different question: <em>“How far are you from where you started, and which direction should a drone fly in a straight line to bring you water?”</em></p>
+    <p>Obviously not $7\text{ km}$! You walked along two perpendicular legs of a right triangle. A drone flying straight from start to finish covers only $\sqrt{3^2 + 4^2} = \mathbf{5\text{ km}}$ along a slanted Northeast line ($\tan\alpha = 4/3 \implies \alpha \approx 53^\circ$ North of East).</p>
+
+    <div class="fig">
+      <svg viewBox="0 0 640 205" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,sans-serif">
+        <defs>
+          <marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1e3a8a"/></marker>
+          <marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#047857"/></marker>
+          <marker id="arO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#b45309"/></marker>
+        </defs>
+        <!-- Case A: 0 deg -->
+        <rect x="12" y="14" width="194" height="176" rx="6" fill="#fcfdff" stroke="#e2e8f0"/>
+        <text x="109" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">ANGLE = 0° (SAME WAY)</text>
+        <line x1="28" y1="106" x2="90" y2="106" stroke="#047857" stroke-width="2.6" marker-end="url(#arG)"/>
+        <line x1="92" y1="106" x2="178" y2="106" stroke="#b45309" stroke-width="2.6" marker-end="url(#arO)"/>
+        <line x1="28" y1="126" x2="178" y2="126" stroke="#1e3a8a" stroke-width="2.8" marker-end="url(#arB)"/>
+        <text x="58" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">3 km</text>
+        <text x="136" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">4 km</text>
+        <text x="103" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Net = 7 km (max!)</text>
+        <text x="109" y="172" text-anchor="middle" font-size="10.5" fill="#64748b">Ordinary 1D addition</text>
+
+        <!-- Case B: 90 deg -->
+        <rect x="223" y="14" width="194" height="176" rx="6" fill="#fcfdff" stroke="#e2e8f0"/>
+        <text x="320" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">ANGLE = 90° (L-TURN)</text>
+        <polygon points="256,142 346,142 346,60" fill="#eff6ff" opacity="0.8"/>
+        <line x1="256" y1="142" x2="343" y2="142" stroke="#047857" stroke-width="2.6" marker-end="url(#arG)"/>
+        <line x1="346" y1="142" x2="346" y2="63" stroke="#b45309" stroke-width="2.6" marker-end="url(#arO)"/>
+        <line x1="256" y1="142" x2="343" y2="62" stroke="#1e3a8a" stroke-width="2.8" marker-end="url(#arB)"/>
+        <polyline points="336,142 336,132 346,132" fill="none" stroke="#64748b"/>
+        <text x="301" y="159" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">3 km</text>
+        <text x="369" y="106" font-size="11" font-weight="600" fill="#b45309">4 km</text>
+        <text x="282" y="92" font-size="11.5" font-weight="700" fill="#1e3a8a">5 km</text>
+        <text x="320" y="177" text-anchor="middle" font-size="10.5" fill="#64748b">At 53° North of East</text>
+
+        <!-- Case C: 180 deg -->
+        <rect x="434" y="14" width="194" height="176" rx="6" fill="#fcfdff" stroke="#e2e8f0"/>
+        <text x="531" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">ANGLE = 180° (U-TURN)</text>
+        <line x1="484" y1="96" x2="554" y2="96" stroke="#047857" stroke-width="2.6" marker-end="url(#arG)"/>
+        <line x1="556" y1="112" x2="462" y2="112" stroke="#b45309" stroke-width="2.6" marker-end="url(#arO)"/>
+        <line x1="484" y1="132" x2="462" y2="132" stroke="#1e3a8a" stroke-width="2.8" marker-end="url(#arB)"/>
+        <text x="519" y="86" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">3 km E</text>
+        <text x="519" y="127" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">4 km W</text>
+        <text x="531" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Net = 1 km W (min!)</text>
+        <text x="531" y="172" text-anchor="middle" font-size="10.5" fill="#64748b">1D subtraction</text>
+      </svg>
+      <div class="figcap"><strong>The exact same two numbers ($3$ and $4$)</strong> can give $7$, $5$, $1$—or literally <em>any</em> value between $1$ and $7$—depending on the angle between them. Plain arithmetic cannot capture that.</div>
+    </div>
+
+    <h3 id="s1-2"><span class="num">1.2</span> What Is a Vector? (And a Subtle Exam Trap!)</h3>
+    <p>A physical quantity is a <strong>vector</strong> only if it passes <em>all three</em> tests:</p>
+    <ol>
+      <li>It has a <strong>magnitude</strong> (size/amount, always $\ge 0$ with units).</li>
+      <li>It has a <strong>direction</strong> in space (anywhere across $360^\circ$ in 2D, or any direction in 3D).</li>
+      <li><strong>It obeys the law of vector addition</strong> (triangle / parallelogram rule).</li>
+    </ol>
+    <p><em>Why do textbooks add that sneaky 3rd condition?</em> Think about <strong>electric current</strong>! At a T-junction in a circuit, $3\text{ A}$ enters from the left and $4\text{ A}$ enters from the bottom at $90^\circ$. How much current leaves through the third wire? Always $3 + 4 = 7\text{ A}$—never $5\text{ A}$! Because current does <em>not</em> obey vector addition, current is a <strong>scalar</strong>, even though we draw arrows on circuit diagrams.</p>
+
+    <table class="clean">
+      <thead><tr><th>Concept</th><th>Plain-English Meaning</th><th>Symbol / Rule</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Equal vectors</strong></td><td>Same length <em>and</em> same direction—even if drawn at different spots on the page! (You can slide a vector parallel to itself without changing it.)</td><td>$\vec{A} = \vec{B}$</td></tr>
+        <tr><td><strong>Negative vector</strong></td><td>Same exact length, flipped $180^\circ$ backward.</td><td>$-\vec{A}$</td></tr>
+        <tr><td><strong>Multiplying by a scalar $k$</strong></td><td>Stretch/shrink length by $|k|$. If $k &lt; 0$, also flip direction $180^\circ$.</td><td>$2\vec{A}$ (double length), $-3\vec{A}$ (triple &amp; flip)</td></tr>
+        <tr><td><strong>Unit vector</strong></td><td>A stripped-down pure-direction signpost of length exactly $1$ (no units!).</td><td>$\hat{A} = \dfrac{\vec{A}}{|\vec{A}|}$ so $\vec{A} = |\vec{A}|\hat{A}$</td></tr>
+        <tr><td><strong>Zero (null) vector</strong></td><td>Length $0$, arbitrary/undefined direction. Result of $\vec{A} - \vec{A}$.</td><td>$\vec{0}$</td></tr>
+      </tbody>
+    </table>
+
+    <h3 id="s1-3"><span class="num">1.3</span> Adding Two Vectors Visually — And Deriving the Law of Cosines</h3>
+    <p>There are two famous pictures for adding $\vec{A} + \vec{B}$. They look different at first glance, but they are literally the <strong>exact same parallelogram cut along its diagonal</strong>:</p>
+
+    <div class="fig">
+      <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,sans-serif">
+        <defs>
+          <marker id="tB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1e3a8a"/></marker>
+          <marker id="tG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#047857"/></marker>
+          <marker id="tO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#b45309"/></marker>
+        </defs>
+        <!-- Left: Triangle Law -->
+        <rect x="14" y="10" width="290" height="180" rx="6" fill="#fcfdff" stroke="#e2e8f0"/>
+        <text x="28" y="30" font-size="11" font-weight="700" fill="#475569">(a) TRIANGLE LAW (TAIL-TO-HEAD WALK)</text>
+        <line x1="48" y1="152" x2="178" y2="152" stroke="#047857" stroke-width="2.6" marker-end="url(#tG)"/>
+        <line x1="180" y1="152" x2="250" y2="72" stroke="#b45309" stroke-width="2.6" marker-end="url(#tO)"/>
+        <line x1="48" y1="152" x2="248" y2="73" stroke="#1e3a8a" stroke-width="2.8" marker-end="url(#tB)"/>
+        <!-- Extension to show true angle theta between tails -->
+        <line x1="180" y1="152" x2="242" y2="152" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <path d="M 210,152 A 30,30 0 0,0 200,130" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="218" y="143" font-size="11.5" font-style="italic" fill="#0f172a">θ</text>
+        <text x="114" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">A</text>
+        <text x="228" y="114" font-size="12" font-weight="700" fill="#b45309">B</text>
+        <text x="128" y="102" font-size="12.5" font-weight="700" fill="#1e3a8a">R = A + B</text>
+
+        <!-- Right: Parallelogram Law -->
+        <rect x="336" y="10" width="290" height="180" rx="6" fill="#fcfdff" stroke="#e2e8f0"/>
+        <text x="350" y="30" font-size="11" font-weight="700" fill="#475569">(b) PARALLELOGRAM LAW (TWO ROPES)</text>
+        <polygon points="368,152 498,152 568,72 438,72" fill="#fffbeb" opacity="0.6"/>
+        <line x1="498" y1="152" x2="568" y2="72" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <line x1="438" y1="72" x2="568" y2="72" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <!-- Perpendicular drop for derivation -->
+        <line x1="498" y1="152" x2="568" y2="152" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="568" y1="152" x2="568" y2="72" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="534" y="166" text-anchor="middle" font-size="10" fill="#475569">B cos θ</text>
+        <text x="574" y="116" font-size="10" fill="#475569">B sin θ</text>
+        <line x1="368" y1="152" x2="496" y2="152" stroke="#047857" stroke-width="2.6" marker-end="url(#tG)"/>
+        <line x1="368" y1="152" x2="436" y2="74" stroke="#b45309" stroke-width="2.6" marker-end="url(#tO)"/>
+        <line x1="368" y1="152" x2="565" y2="73" stroke="#1e3a8a" stroke-width="2.8" marker-end="url(#tB)"/>
+        <!-- Angle arcs -->
+        <path d="M 404,152 A 36,36 0 0,0 392,126" fill="none" stroke="#1e293b" stroke-width="1.1"/>
+        <text x="410" y="138" font-size="11" font-style="italic" fill="#0f172a">θ</text>
+        <path d="M 432,152 A 64,64 0 0,0 426,129" fill="none" stroke="#1e3a8a" stroke-width="1.1"/>
+        <text x="441" y="143" font-size="10.5" font-style="italic" fill="#1e3a8a">α</text>
+        <text x="434" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">A</text>
+        <text x="388" y="106" font-size="12" font-weight="700" fill="#b45309">B</text>
+        <text x="464" y="103" font-size="12.5" font-weight="700" fill="#1e3a8a">R</text>
+      </svg>
+      <div class="figcap"><strong>Figure 1.3:</strong> Notice the tiny dotted right triangle on the right of panel (b)! Its base is $A + B\cos\theta$ and its height is $B\sin\theta$. That single right triangle gives you the entire Parallelogram Law in 4 lines of algebra.</div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-title">Zero-Skip Derivation: Where Does $R = \sqrt{A^2 + B^2 + 2AB\cos\theta}$ Come From?</div>
+      <div class="step-row">
+        <span class="step-badge">Step 1</span>
+        <div>Look at the big right triangle in panel (b). Its hypotenuse is $R$, its horizontal base is $(A + B\cos\theta)$, and its vertical height is $(B\sin\theta)$.</div>
+      </div>
+      <div class="step-row">
+        <span class="step-badge">Step 2</span>
+        <div>Apply Pythagoras: $R^2 = (A + B\cos\theta)^2 + (B\sin\theta)^2$.</div>
+      </div>
+      <div class="step-row">
+        <span class="step-badge">Step 3</span>
+        <div>Expand the square: $R^2 = A^2 + 2AB\cos\theta + B^2\cos^2\theta + B^2\sin^2\theta$.</div>
+      </div>
+      <div class="step-row">
+        <span class="step-badge">Step 4</span>
+        <div>Factor out $B^2$ and use the trig identity $\cos^2\theta + \sin^2\theta = 1$:
+          $$R = \sqrt{A^2 + B^2 + 2AB\cos\theta} \qquad \text{and} \qquad \tan\alpha = \frac{B\sin\theta}{A + B\cos\theta}$$
+        </div>
+      </div>
+    </div>
+
+    <details class="pause">
+      <summary>⏸️ Pause &amp; Sanity-Check: Plug $\theta = 0^\circ$, $90^\circ$, and $180^\circ$ into the formula above. What pops out?</summary>
+      <div class="ans">
+        • $\theta = 0^\circ$ ($\cos 0^\circ = 1$): $R = \sqrt{A^2 + B^2 + 2AB} = \sqrt{(A+B)^2} = A + B$ (maximum!).<br/>
+        • $\theta = 90^\circ$ ($\cos 90^\circ = 0$): $R = \sqrt{A^2 + B^2}$ (pure Pythagoras!).<br/>
+        • $\theta = 180^\circ$ ($\cos 180^\circ = -1$): $R = \sqrt{A^2 + B^2 - 2AB} = |A - B|$ (minimum!).<br/>
+        <em>That proves every value of $|\vec{A} + \vec{B}|$ is trapped forever inside $\big[\,|A - B|,\; A + B\,\big]$.</em>
+      </div>
+    </details>
+
+    <div class="sheet-foot">
+      <span>Next: Subtracting Vectors (the secret behind Δv) &amp; Orthogonal Resolution</span>
+      <span>Page 2</span>
+    </div>
+  </article>
+
+  <!-- ==================== SHEET 3: STAGE 1.4 – 1.5 ==================== -->
+  <article class="sheet">
+    <div class="sheet-head">
+      <span>Stage 1 · Deep First-Principles Build</span>
+      <span>Sheet 3 of 6</span>
+    </div>
+
+    <h3 id="s1-4"><span class="num">1.4</span> Subtracting Vectors: The Secret Weapon for $\Delta\vec{v}$</h3>
+    <p>You do not need a new rule for subtraction! Just like in Grade 6 where $7 - 3$ is really $7 + (-3)$, vector subtraction is simply <strong>adding the flipped vector</strong>:</p>
+    <div class="math-line">
+      $$\vec{A} - \vec{B} = \vec{A} + (-\vec{B})$$
+    </div>
+    <p>Because flipping $\vec{B}$ changes its angle with $\vec{A}$ from $\theta$ to $(180^\circ - \theta)$, and $\cos(180^\circ - \theta) = -\cos\theta$, the magnitude formula simply flips one single sign:</p>
+    <div class="math-line">
+      $$|\vec{A} - \vec{B}| = \sqrt{A^2 + B^2 - 2AB\cos\theta}$$
+    </div>
+    <p><strong>Why is subtraction so huge in physics?</strong> Every time something <em>changes direction</em>—a car turning a corner, a ball bouncing off a wall, a planet orbiting the Sun—its acceleration is $\vec{a} = \dfrac{\vec{v}_f - \vec{v}_i}{\Delta t}$. You must subtract arrows, <em>not</em> subtract speeds!</p>
+
+    <div class="fig">
+      <svg viewBox="0 0 580 175" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,sans-serif">
+        <defs>
+          <marker id="sB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1e3a8a"/></marker>
+          <marker id="sG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#047857"/></marker>
+          <marker id="sR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#b91c1c"/></marker>
+          <marker id="sM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#94a3b8"/></marker>
+        </defs>
+        <!-- Left: Car turning -->
+        <rect x="14" y="10" width="248" height="154" rx="6" fill="#fcfdff" stroke="#e2e8f0"/>
+        <text x="28" y="30" font-size="11" font-weight="700" fill="#475569">A CAR TURNS 90° AT 20 m/s</text>
+        <line x1="120" y1="120" x2="120" y2="52" stroke="#047857" stroke-width="2.6" marker-end="url(#sG)"/>
+        <line x1="120" y1="120" x2="188" y2="120" stroke="#1e3a8a" stroke-width="2.6" marker-end="url(#sB)"/>
+        <text x="128" y="68" font-size="11.5" font-weight="600" fill="#047857">vᵢ = 20 m/s (N)</text>
+        <text x="158" y="138" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">v_f = 20 m/s (E)</text>
+        <text x="138" y="154" text-anchor="middle" font-size="10.5" fill="#64748b">Speed change = 0, but Δv ≠ 0!</text>
+
+        <!-- Right: vf + (-vi) -->
+        <rect x="292" y="10" width="274" height="154" rx="6" fill="#fcfdff" stroke="#e2e8f0"/>
+        <text x="306" y="30" font-size="11" font-weight="700" fill="#475569">FLIP vᵢ → ADD v_f + (−vᵢ)</text>
+        <line x1="364" y1="68" x2="364" y2="42" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,3" marker-end="url(#sM)"/>
+        <line x1="364" y1="68" x2="438" y2="68" stroke="#1e3a8a" stroke-width="2.6" marker-end="url(#sB)"/>
+        <line x1="438" y1="68" x2="438" y2="140" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#sR)"/>
+        <line x1="364" y1="68" x2="436" y2="138" stroke="#b91c1c" stroke-width="2.8" marker-end="url(#sR)"/>
+        <text x="372" y="48" font-size="10" fill="#64748b">old vᵢ</text>
+        <text x="401" y="60" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">v_f (20 E)</text>
+        <text x="448" y="108" font-size="11" font-weight="600" fill="#b91c1c">−vᵢ (20 S)</text>
+        <text x="380" y="128" font-size="11.5" font-weight="700" fill="#b91c1c">Δv = 20√2</text>
+        <text x="498" y="146" font-size="10.5" fill="#64748b">Southeast!</text>
+      </svg>
+      <div class="figcap"><strong>Tip to remember forever:</strong> To find $\vec{v}_f - \vec{v}_i$ when both vectors start at the same origin, just draw an arrow from the <strong>tip of $\vec{v}_i$ to the tip of $\vec{v}_f$</strong>! (“Final minus Initial = arrow pointing toward Final.”)</div>
+    </div>
+
+    <h3 id="s1-5"><span class="num">1.5</span> The Master Trick: Orthogonal Resolution (Shadows on Two Walls)</h3>
+    <p>The Parallelogram Law is great for 2 vectors—but completely miserable if someone hands you 3, 4, or 10 forces! Physicists almost never chain parallelograms together. Instead, they use <strong>orthogonal resolution</strong>:</p>
+    <p>Pick two perpendicular axes ($x$ and $y$). Shine a flashlight straight down onto the $x$-axis to get the horizontal shadow $A_x$, and shine a flashlight sideways onto the $y$-axis to get the vertical shadow $A_y$.</p>
+    <div class="math-line">
+      $$\vec{A} = A_x\hat{\imath} + A_y\hat{\jmath} \qquad \text{where } \hat{\imath} = \text{1 unit along } +x,\;\; \hat{\jmath} = \text{1 unit along } +y$$
+    </div>
+    <p>Notice what happens when a vector points into <strong>Quadrant II, III, or IV</strong>! You must attach the right $+$ or $-$ sign based on which side of the origin the shadow lands on:</p>
+
+    <div class="fig">
+      <svg viewBox="0 0 620 215" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,sans-serif">
+        <!-- Left: 4 Quadrant Sign Grid -->
+        <rect x="14" y="10" width="286" height="194" rx="6" fill="#fcfdff" stroke="#e2e8f0"/>
+        <text x="157" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">(a) SHADOW SIGNS IN ALL 4 QUADRANTS</text>
+        <line x1="36" y1="114" x2="278" y2="114" stroke="#334155" stroke-width="1.5"/>
+        <line x1="157" y1="42" x2="157" y2="188" stroke="#334155" stroke-width="1.5"/>
+        <text x="282" y="118" font-size="11" font-style="italic" fill="#334155">+x</text>
+        <text x="21" y="118" font-size="11" font-style="italic" fill="#334155">−x</text>
+        <text x="163" y="50" font-size="11" font-style="italic" fill="#334155">+y</text>
+        <text x="163" y="186" font-size="11" font-style="italic" fill="#334155">−y</text>
+        <!-- Quadrant labels -->
+        <rect x="172" y="56" width="90" height="44" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/>
+        <text x="217" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Q-I (NE)</text>
+        <text x="217" y="92" text-anchor="middle" font-size="11" fill="#065f46">(+, +)</text>
+
+        <rect x="52" y="56" width="90" height="44" rx="4" fill="#eff6ff" stroke="#bfdbfe"/>
+        <text x="97" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Q-II (NW)</text>
+        <text x="97" y="92" text-anchor="middle" font-size="11" fill="#1e3a8a">(−, +)</text>
+
+        <rect x="52" y="128" width="90" height="44" rx="4" fill="#fef2f2" stroke="#fecaca"/>
+        <text x="97" y="147" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">Q-III (SW)</text>
+        <text x="97" y="164" text-anchor="middle" font-size="11" fill="#991b1b">(−, −)</text>
+
+        <rect x="172" y="128" width="90" height="44" rx="4" fill="#fffbeb" stroke="#fde68a"/>
+        <text x="217" y="147" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Q-IV (SE)</text>
+        <text x="217" y="164" text-anchor="middle" font-size="11" fill="#92400e">(+, −)</text>
+
+        <!-- Right: Angle from x vs Angle from y -->
+        <rect x="322" y="10" width="284" height="194" rx="6" fill="#fcfdff" stroke="#e2e8f0"/>
+        <text x="464" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">(b) WHERE IS θ? (TOUCHING = COS)</text>
+        <!-- Axes -->
+        <line x1="354" y1="162" x2="566" y2="162" stroke="#475569" stroke-width="1.3"/>
+        <line x1="370" y1="176" x2="370" y2="54" stroke="#475569" stroke-width="1.3"/>
+        <!-- Vector A -->
+        <line x1="370" y1="162" x2="496" y2="74" stroke="#1e3a8a" stroke-width="2.6" marker-end="url(#sB)"/>
+        <!-- Dashed projections -->
+        <line x1="496" y1="74" x2="496" y2="162" stroke="#047857" stroke-width="1.3" stroke-dasharray="4,3"/>
+        <line x1="370" y1="74" x2="496" y2="74" stroke="#b45309" stroke-width="1.3" stroke-dasharray="4,3"/>
+        <!-- Angle alpha (from x) -->
+        <path d="M 408,162 A 38,38 0 0,0 401,140" fill="none" stroke="#047857" stroke-width="1.4"/>
+        <text x="415" y="153" font-size="11" font-weight="700" fill="#047857">θₓ</text>
+        <!-- Angle beta (from y) -->
+        <path d="M 370,124 A 38,38 0 0,1 397,138" fill="none" stroke="#b45309" stroke-width="1.4"/>
+        <text x="381" y="118" font-size="11" font-weight="700" fill="#b45309">θᵧ</text>
+        <!-- Rules -->
+        <text x="434" y="180" text-anchor="middle" font-size="10.5" fill="#047857">If using θₓ → Aₓ = A cos θₓ, Aᵧ = A sin θₓ</text>
+        <text x="464" y="195" text-anchor="middle" font-size="10.5" fill="#b45309">If using θᵧ → Aᵧ = A cos θᵧ, Aₓ = A sin θᵧ</text>
+      </svg>
+      <div class="figcap"><strong>Rule of thumb:</strong> Never memorize “$x$ is cosine.” Always ask: <em>“Which axis is my angle hugging?”</em> That axis gets $\cos$; the other axis gets $\sin$.</div>
+    </div>
+
+    <div class="sheet-foot">
+      <span>Next: Adding Any Number of Vectors &amp; Connecting Directly to Kinematics</span>
+      <span>Page 3</span>
+    </div>
+  </article>
+
+  <!-- ==================== SHEET 4: STAGE 1.6 – 1.7 + GUIDED EXAMPLES ==================== -->
+  <article class="sheet">
+    <div class="sheet-head">
+      <span>Stage 1.6–1.7 &amp; Stage 2 · Guided Thinking Lab</span>
+      <span>Sheet 4 of 6</span>
+    </div>
+
+    <h3 id="s1-6"><span class="num">1.6</span> Adding 3, 4, or 100 Vectors with Zero Pain</h3>
+    <p>Once every vector is split into its $x$ and $y$ shadows, <strong>2D physics completely disappears</strong>. All $x$-components add like ordinary Grade 6 numbers, and all $y$-components add like ordinary Grade 6 numbers:</p>
+    <div class="math-line">
+      $$R_x = A_x + B_x + C_x + \dots, \qquad R_y = A_y + B_y + C_y + \dots$$
+      $$|\vec{R}| = \sqrt{R_x^2 + R_y^2}, \qquad \tan\alpha = \frac{|R_y|}{|R_x|} \;\;(\text{then place } \alpha \text{ in the quadrant of } (R_x, R_y)!)$$
+    </div>
+
+    <h3 id="s1-7"><span class="num">1.7</span> The Bridge to the Rest of Chapter 3 (Projectiles &amp; Curves)</h3>
+    <p>Why did we spend so much energy building $\hat{\imath}$ and $\hat{\jmath}$? Because every single motion quantity in 2D simply becomes <strong>two independent 1D equations running on the exact same clock $t$</strong>:</p>
+    <div class="two-col">
+      <div class="card">
+        <h4>Position &amp; Displacement</h4>
+        $\vec{r}(t) = x(t)\hat{\imath} + y(t)\hat{\jmath}$<br/>
+        $\Delta\vec{r} = \Delta x\,\hat{\imath} + \Delta y\,\hat{\jmath}$
+      </div>
+      <div class="card">
+        <h4>Velocity &amp; Acceleration</h4>
+        $\vec{v}(t) = v_x\hat{\imath} + v_y\hat{\jmath}$<br/>
+        $\vec{a}(t) = a_x\hat{\imath} + a_y\hat{\jmath}$
+      </div>
+    </div>
+    <p>In <strong>Lesson 3.2 (Projectile Motion)</strong>, gravity pulls straight down: $a_x = 0$ and $a_y = -g$. That means the horizontal shadow glides at <em>constant speed forever</em> while the vertical shadow rises and falls like a stone tossed straight up! You just solved curved parabolic flight using nothing except two shadows.</p>
+
+    <div id="stage2" class="stage-tag green">Stage 2 · Thinking-Out-Loud Practice Lab</div>
+    <h2>3 Fully Guided Examples (Watch the Thinking, Not Just the Answer)</h2>
+
+    <h3>Guided Example 1 · Two Forces Pull a Box (Solved Two Ways!)</h3>
+    <p>Student A pulls a box with $10\text{ N}$ due East. Student B pulls with $10\text{ N}$ at $60^\circ$ North of East. Find the net force on the box.</p>
+    <div class="think">
+      <strong>Method A — Component Table (works for 2 or 200 vectors):</strong><br/>
+      1. <em>Pick smart axes:</em> Set $+x$ along East (right on top of Student A, so $F_{Ay} = 0$ for free!).<br/>
+      2. <em>Split each force:</em><br/>
+      &nbsp;&nbsp;• $\vec{F}_A = 10\hat{\imath} + 0\hat{\jmath}$<br/>
+      &nbsp;&nbsp;• $\vec{F}_B = (10\cos 60^\circ)\hat{\imath} + (10\sin 60^\circ)\hat{\jmath} = 5\hat{\imath} + 5\sqrt{3}\hat{\jmath}$<br/>
+      3. <em>Add columns:</em> $R_x = 10 + 5 = 15\text{ N}$, &nbsp; $R_y = 0 + 5\sqrt{3} = 5\sqrt{3}\text{ N}$ (both positive → Q-I!).<br/>
+      4. <em>Rebuild:</em> $R = \sqrt{15^2 + (5\sqrt{3})^2} = \sqrt{225 + 75} = \sqrt{300} = \mathbf{10\sqrt{3} \approx 17.3\text{ N}}$.<br/>
+      5. <em>Direction:</em> $\tan\alpha = \dfrac{5\sqrt{3}}{15} = \dfrac{1}{\sqrt{3}} \implies \mathbf{\alpha = 30^\circ}$ North of East.<br/><br/>
+      <strong>Method B — Parallelogram Check:</strong> $R = \sqrt{10^2 + 10^2 + 2(10)(10)\cos 60^\circ} = \sqrt{100 + 100 + 100} = \sqrt{300} = \mathbf{10\sqrt{3}\text{ N}}$. Exact match! And because both forces are equal ($10\text{ N}$), the resultant splits the $60^\circ$ angle right down the middle ($30^\circ$).
+    </div>
+
+    <h3>Guided Example 2 · Three-Vector Hike (With Negative Shadows!)</h3>
+    <p>A hiker walks: (1) $5\text{ km}$ at $37^\circ$ North of East, (2) $4\text{ km}$ due North, (3) $6\text{ km}$ due West. Find her total displacement from camp.</p>
+    <table class="clean">
+      <thead><tr><th>Leg</th><th>Magnitude &amp; Angle</th><th>$x$-shadow (East $+$, West $-$)</th><th>$y$-shadow (North $+$, South $-$)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>$5\text{ km}$ at $37^\circ$ N of E</td><td>$+5\cos 37^\circ = +5(0.8) = +4\text{ km}$</td><td>$+5\sin 37^\circ = +5(0.6) = +3\text{ km}$</td></tr>
+        <tr><td>2</td><td>$4\text{ km}$ due North</td><td>$0\text{ km}$</td><td>$+4\text{ km}$</td></tr>
+        <tr><td>3</td><td>$6\text{ km}$ due West</td><td>$-6\text{ km}$</td><td>$0\text{ km}$</td></tr>
+        <tr class="total"><td>Total $\vec{R}$</td><td>—</td><td>$R_x = +4 + 0 - 6 = \mathbf{-2\text{ km}}$</td><td>$R_y = +3 + 4 + 0 = \mathbf{+7\text{ km}}$</td></tr>
+      </tbody>
+    </table>
+    <div class="think">
+      <strong>Rebuilding from $(-2, +7)$:</strong><br/>
+      • <em>Quadrant check FIRST:</em> $R_x$ is negative (West), $R_y$ is positive (North) → <strong>Quadrant II (Northwest)</strong>!<br/>
+      • <em>Length:</em> $|\vec{R}| = \sqrt{(-2)^2 + 7^2} = \sqrt{4 + 49} = \mathbf{\sqrt{53} \approx 7.28\text{ km}}$.<br/>
+      • <em>Angle:</em> $\tan\alpha = \dfrac{|R_y|}{|R_x|} = \dfrac{7}{2} = 3.5 \implies \alpha \approx 74^\circ$ <strong>North of West</strong>.
+    </div>
+
+    <h3>Guided Example 3 · Constant Speed Still Means Acceleration!</h3>
+    <p>A scooter drives due North at $20\text{ m/s}$, then turns smoothly in $5\text{ s}$ until it is moving due East at $20\text{ m/s}$. Find its average acceleration vector $\vec{a}_{\text{avg}}$.</p>
+    <div class="think">
+      <strong>Don’t fall for “speed didn’t change, so $a = 0$”!</strong><br/>
+      1. Write both velocities in $(x, y)$ form (East $= +\hat{\imath}$, North $= +\hat{\jmath}$):<br/>
+      &nbsp;&nbsp;• $\vec{v}_i = 0\hat{\imath} + 20\hat{\jmath}$ &nbsp;and&nbsp; $\vec{v}_f = 20\hat{\imath} + 0\hat{\jmath}$.<br/>
+      2. Subtract carefully ($\text{final} - \text{initial}$): $\Delta\vec{v} = \vec{v}_f - \vec{v}_i = 20\hat{\imath} - 20\hat{\jmath}$.<br/>
+      3. Divide by time ($5\text{ s}$): $\vec{a}_{\text{avg}} = \dfrac{20\hat{\imath} - 20\hat{\jmath}}{5} = \mathbf{4\hat{\imath} - 4\hat{\jmath}\text{ m/s}^2}$.<br/>
+      4. Magnitude: $\sqrt{4^2 + (-4)^2} = \mathbf{4\sqrt{2} \approx 5.66\text{ m/s}^2}$ pointing <strong>$45^\circ$ South of East</strong>!
+    </div>
+
+    <div class="sheet-foot">
+      <span>Next: 6 Progressive Try-Yourself Problems + Stage 3 Stress-Test Traps</span>
+      <span>Page 4</span>
+    </div>
+  </article>
+
+  <!-- ==================== SHEET 5: 6 PRACTICE PROBLEMS ==================== -->
+  <article class="sheet">
+    <div class="sheet-head">
+      <span>Stage 2 · Independent Practice (Progressive Difficulty)</span>
+      <span>Sheet 5 of 6</span>
+    </div>
+
+    <h2>Now You Try: 6 Progressive Practice Problems</h2>
+    <p>Grab a blank sheet of paper and sketch every single arrow before peeking. Each problem unlocks a step-by-step solution when you click it.</p>
+
+    <details class="pause">
+      <summary><span class="level-badge lvl-easy">Easy</span> 1. A boat has velocity $6\text{ m/s}$ East relative to water, while the river flows $8\text{ m/s}$ North. Find the boat’s resultant speed and heading.</summary>
+      <div class="ans">
+        $\vec{v} = 6\hat{\imath} + 8\hat{\jmath}$ (both positive → Q-I).<br/>
+        Speed $= \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \mathbf{10\text{ m/s}}$.<br/>
+        Direction: $\tan\alpha = 8/6 = 4/3 \implies \mathbf{\alpha \approx 53^\circ\text{ North of East}}$.
+      </div>
+    </details>
+
+    <details class="pause">
+      <summary><span class="level-badge lvl-easy">Easy</span> 2. Can two forces of $3\text{ N}$ and $4\text{ N}$ ever combine to produce a net force of $0\text{ N}$? What about $5\text{ N}$? What about $8\text{ N}$?</summary>
+      <div class="ans">
+        The resultant is trapped in $[|4 - 3|,\; 4 + 3] = [1\text{ N},\; 7\text{ N}]$.<br/>
+        • $0\text{ N}$: <strong>No</strong> (below minimum $1\text{ N}$).<br/>
+        • $5\text{ N}$: <strong>Yes</strong> (when the angle between them is $90^\circ$!).<br/>
+        • $8\text{ N}$: <strong>No</strong> (above maximum $7\text{ N}$).
+      </div>
+    </details>
+
+    <details class="pause">
+      <summary><span class="level-badge lvl-med">Medium</span> 3. (Rotated Angle Trap!) A force of $20\text{ N}$ points in Quadrant I at an angle of $30^\circ$ measured <em>from the vertical $+y$ axis</em>. Write $\vec{F}$ in $\hat{\imath}, \hat{\jmath}$ form.</summary>
+      <div class="ans">
+        Which axis does the $30^\circ$ angle hug? The <strong>$y$-axis</strong>! So $y$ gets cosine and $x$ gets sine:<br/>
+        • $F_y = 20\cos 30^\circ = 20\left(\frac{\sqrt{3}}{2}\right) = 10\sqrt{3} \approx 17.3\text{ N}$.<br/>
+        • $F_x = 20\sin 30^\circ = 20\left(\frac{1}{2}\right) = 10\text{ N}$.<br/>
+        Result: $\vec{F} = \mathbf{10\hat{\imath} + 10\sqrt{3}\hat{\jmath}\text{ N}}$.<br/>
+        <em>Quick check: since $30^\circ$ is close to the vertical wall, the $y$-shadow ($17.3$) must be longer than the $x$-shadow ($10$). It is!</em>
+      </div>
+    </details>
+
+    <details class="pause">
+      <summary><span class="level-badge lvl-med">Medium</span> 4. A rubber ball hits the floor moving straight down at $10\text{ m/s}$ and bounces straight up at $10\text{ m/s}$. Find the change in velocity $\Delta\vec{v}$.</summary>
+      <div class="ans">
+        Define upward as $+\hat{\jmath}$. Then $\vec{v}_i = -10\hat{\jmath}$ and $\vec{v}_f = +10\hat{\jmath}$.<br/>
+        $\Delta\vec{v} = \vec{v}_f - \vec{v}_i = (+10\hat{\jmath}) - (-10\hat{\jmath}) = \mathbf{+20\hat{\jmath}\text{ m/s}}$ (upward!).<br/>
+        <em>Notice the magnitude is $20\text{ m/s}$, not $0$! The floor had to kill $10\text{ m/s}$ downward AND create $10\text{ m/s}$ upward.</em>
+      </div>
+    </details>
+
+    <details class="pause">
+      <summary><span class="level-badge lvl-hard">Challenge</span> 5. Two equal forces of magnitude $F$ pull on a point. Their resultant also has magnitude $F$. What is the angle $\theta$ between them?</summary>
+      <div class="ans">
+        Use the Parallelogram Law with $A = B = R = F$:<br/>
+        $F^2 = F^2 + F^2 + 2F^2\cos\theta \implies F^2 = 2F^2(1 + \cos\theta)$.<br/>
+        Divide by $F^2$: $1 = 2 + 2\cos\theta \implies \cos\theta = -\frac{1}{2} \implies \mathbf{\theta = 120^\circ}$.<br/>
+        <em>This symmetry fact shows up constantly in electrostatics and mechanics—worth remembering!</em>
+      </div>
+    </details>
+
+    <details class="pause">
+      <summary><span class="level-badge lvl-hard">Challenge</span> 6. Two forces act on a crate: $\vec{F}_1 = 5\hat{\imath} - 3\hat{\jmath}\text{ N}$ and $\vec{F}_2 = -2\hat{\imath} + 7\hat{\jmath}\text{ N}$. What third force $\vec{F}_3$ will hold the crate completely still (equilibrium)?</summary>
+      <div class="ans">
+        Equilibrium means $\vec{F}_1 + \vec{F}_2 + \vec{F}_3 = \vec{0}$.<br/>
+        First add $\vec{F}_1 + \vec{F}_2 = (5 - 2)\hat{\imath} + (-3 + 7)\hat{\jmath} = 3\hat{\imath} + 4\hat{\jmath}\text{ N}$.<br/>
+        To cancel that back to zero, $\vec{F}_3 = -(\vec{F}_1 + \vec{F}_2) = \mathbf{-3\hat{\imath} - 4\hat{\jmath}\text{ N}}$ (magnitude $5\text{ N}$, in Quadrant III).
+      </div>
+    </details>
+
+    <div class="intuition">
+      <strong>Bonus rule for two equal vectors ($A = B = F$):</strong><br/>
+      Notice how $F^2 + F^2 + 2F^2\cos\theta = 2F^2(1 + \cos\theta) = 4F^2\cos^2(\theta/2)$, so $|\vec{R}| = \mathbf{2F\cos(\theta/2)}$ pointing straight down the bisector! Check our Table on the next page to see how fast that makes mental math.
+    </div>
+
+    <div class="sheet-foot">
+      <span>Next: Stage 3 Stress-Test Traps + Stage 4/5 Recall &amp; Connections</span>
+      <span>Page 5</span>
+    </div>
+  </article>
+
+  <!-- ==================== SHEET 6: STAGE 3 TRAPS + STAGE 4/5 ==================== -->
+  <article class="sheet">
+    <div class="sheet-head">
+      <span>Stage 3–5 · Traps, Sanity Checks &amp; Connected Flow</span>
+      <span>Sheet 6 of 6</span>
+    </div>
+
+    <div id="stage3" class="stage-tag amber">Stage 3 · Stress-Test &amp; Common Traps</div>
+    <h2>5 Traps That Cost Students Marks (And How to Catch Them Instantly)</h2>
+
+    <div class="trap">
+      <strong>Trap 1 — Blindly writing $A_x = A\cos\theta$ every time.</strong><br/>
+      <em>Fix:</em> Always circle which axis $\theta$ touches. Touching axis = $\cos\theta$. Opposite axis = $\sin\theta$.
+    </div>
+    <div class="trap">
+      <strong>Trap 2 — Assuming $|\vec{A} + \vec{B}| = |\vec{A}| + |\vec{B}|$.</strong><br/>
+      <em>Fix:</em> That’s only true when $\theta = 0^\circ$! If you ever add magnitudes directly without checking their directions, stop immediately.
+    </div>
+    <div class="trap">
+      <strong>Trap 3 — Forgetting the minus sign in $\Delta\vec{v} = \vec{v}_f - \vec{v}_i$.</strong><br/>
+      <em>Fix:</em> Always pick a sign convention ($+x, +y$) first, write $\vec{v}_i$ and $\vec{v}_f$ in brackets with their signs, and then subtract component by component.
+    </div>
+    <div class="trap">
+      <strong>Trap 4 — Trusting $\tan^{-1}(R_y/R_x)$ blindly without checking the quadrant.</strong><br/>
+      <em>Fix:</em> Calculators treat $(-7)/(-2)$ and $(+7)/(+2)$ identically! Always plot the sign of $(R_x, R_y)$ as a quick dot first so you know whether the arrow is in Q-I, Q-II, Q-III, or Q-IV.
+    </div>
+    <div class="trap">
+      <strong>Trap 5 — Measuring the wrong angle $\theta$ in the Triangle Law.</strong><br/>
+      <em>Fix:</em> In $\sqrt{A^2 + B^2 + 2AB\cos\theta}$, $\theta$ is always the angle between the two vectors when placed <strong>tail-to-tail</strong> (the exterior angle of the head-to-tail triangle, never the interior corner!).
+    </div>
+
+    <h3>Quick Sanity-Check Table (Two Equal Vectors: $A = B = F$)</h3>
+    <table class="clean">
+      <thead><tr><th>Angle $\theta$ between them</th><th>Resultant $R = 2F\cos(\theta/2)$</th><th>Physical Picture</th></tr></thead>
+      <tbody>
+        <tr><td>$0^\circ$</td><td>$2F$</td><td>Both pull the exact same way (double strength)</td></tr>
+        <tr><td>$60^\circ$</td><td>$F\sqrt{3} \approx 1.73F$</td><td>Guided Example 1 ($10\text{ N} \to 17.3\text{ N}$)</td></tr>
+        <tr><td>$90^\circ$</td><td>$F\sqrt{2} \approx 1.41F$</td><td>Diagonal of a square</td></tr>
+        <tr><td>$120^\circ$</td><td>$F$</td><td>Practice Problem #5 (exact equilateral balance!)</td></tr>
+        <tr><td>$180^\circ$</td><td>$0$</td><td>Tug-of-war tie (perfect cancellation)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="stage-tag slate">Stage 4 &amp; Stage 5 · Condense &amp; Remember</div>
+    <h2>Where to Go Next (One Connected Chapter Flow)</h2>
+    <p>Now that you have built the complete intuition from first principles, you are ready to condense it onto a clean revision page and lock it into memory:</p>
+    <div class="next-strip" style="margin-top:10px;padding-top:10px;border-top:none">
+      <a href="./textbook-phys11-ch3.html">→ Stage 4: Condensed Paper Textbook (6 Pages)</a>
+      <a href="../#/library">🎨 Excalidraw Blank-Paper Glance Board</a>
+      <a href="../#/note/11e6bdac91a0">📓 Full Vault Note</a>
+    </div>
+
+    <div class="recall-grid">
+      <div class="recall-card"><strong>Day 1 (Tomorrow)</strong>Sketch the 3–4–5 field walk and derive $R = \sqrt{A^2 + B^2 + 2AB\cos\theta}$ on blank paper.</div>
+      <div class="recall-card"><strong>Day 3</strong>Redo Practice #3 (vertical $\theta$) and #5 ($120^\circ$) from memory without peeking.</div>
+      <div class="recall-card"><strong>Day 7</strong>Connect vectors to Lesson 3.2 (Projectile Motion): explain why $a_x = 0, a_y = -g$.</div>
+      <div class="recall-card"><strong>Day 21</strong>Recall the 5-row equal-vector table ($0^\circ \to 180^\circ$) in under 30 seconds.</div>
+    </div>
+
+    <div style="margin-top:20px;padding-top:14px;border-top:1px solid #e2e8f0;font-family:-apple-system,sans-serif;font-size:12px;color:#64748b">
+      <strong>Stage 5 · Live Vault Backlinks (Where This Chapter Connects):</strong>
+      <div id="bl" style="margin-top:6px">Loading connected chapters…</div>
+    </div>
+
+    <div class="sheet-foot">
+      <span>Lesson 3.1 Complete · Next up: Lesson 3.2 Projectile Motion</span>
+      <span>Page 6 of 6</span>
+    </div>
+  </article>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
+          throwOnError: false,
+        });
+      }
+      try {
+        const res = await fetch('../data/notes/11e6bdac91a0.json');
+        if (res.ok) {
+          const data = await res.json();
+          const bl = data.backlinks || [];
+          document.getElementById('bl').innerHTML = bl.length
+            ? bl.map((b) => '<a class="bl-pill" href="../#/note/' + b.id + '">' + b.title + '</a>').join('')
+            : 'No backlinks found.';
+        }
+      } catch {
+        document.getElementById('bl').textContent = 'Backlinks unavailable.';
+      }
+    });
+  </script>
+</body>
+</html>

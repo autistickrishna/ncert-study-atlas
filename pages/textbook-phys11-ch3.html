@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 3 · Motion in a Plane — Editorial Textbook</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e5e7eb;
+      color: #111827;
+      font-family: "Georgia", "Cambria", "Times New Roman", serif;
+      line-height: 1.65;
+      padding: 0 0 60px;
+    }
+    .toolbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid #d1d5db;
+      padding: 10px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 13px;
+    }
+    .toolbar a, .toolbar button {
+      color: #1e293b; text-decoration: none;
+      background: #f8fafc; border: 1px solid #cbd5e1;
+      padding: 5px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;
+    }
+    .toolbar a:hover, .toolbar button:hover { border-color: #1d4ed8; color: #1d4ed8; }
+    .page {
+      width: 210mm;
+      max-width: calc(100% - 28px);
+      min-height: 270mm;
+      margin: 28px auto;
+      background: #ffffff;
+      padding: 20mm 22mm 18mm;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08), 0 18px 42px rgba(0,0,0,0.12);
+      border: 1px solid #d8dde3;
+      position: relative;
+      display: flex; flex-direction: column;
+    }
+    .running-head {
+      display: flex; justify-content: space-between;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #64748b; border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 6px; margin-bottom: 22px;
+    }
+    .page-body { flex: 1; }
+    .running-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 11px; color: #64748b;
+      border-top: 1px solid #e2e8f0; padding-top: 10px; margin-top: 24px;
+    }
+    .ch-kicker {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #b45309; margin-bottom: 6px;
+    }
+    h1 { font-size: 36px; line-height: 1.12; margin: 0 0 10px; color: #0f172a; font-weight: 700; }
+    .subtitle { font-size: 16.5px; color: #475569; font-style: italic; margin: 0 0 20px; border-bottom: 2px solid #0f172a; padding-bottom: 16px; }
+    h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 18px; color: #0f172a; margin: 22px 0 10px; font-weight: 700;
+      display: flex; align-items: baseline; gap: 10px;
+    }
+    h2 .secnum { color: #b45309; font-weight: 800; }
+    h3 {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.05em;
+      color: #334155; margin: 18px 0 6px;
+    }
+    p { font-size: 14.2px; margin: 0 0 12px; text-align: justify; hyphens: auto; }
+    .eq-box {
+      background: #f8fafc; border-left: 3px solid #1e3a8a;
+      padding: 12px 18px; margin: 14px 0;
+      font-size: 14.5px;
+    }
+    .trap-note {
+      border-left: 3px solid #b45309;
+      padding: 8px 14px; margin: 14px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 12.5px; line-height: 1.5; color: #451a03; background: #fffbeb;
+    }
+    .figure {
+      margin: 18px 0 20px; text-align: center;
+    }
+    .figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .figcap {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 11.8px; color: #475569; margin-top: 8px;
+      text-align: left; padding: 0 6px; line-height: 1.45;
+    }
+    .figcap strong { color: #0f172a; }
+    table.ed {
+      width: 100%; border-collapse: collapse; margin: 14px 0 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 12.5px;
+    }
+    table.ed th {
+      border-top: 2px solid #0f172a; border-bottom: 1px solid #0f172a;
+      text-align: left; padding: 8px 10px; font-weight: 700; color: #0f172a;
+    }
+    table.ed td {
+      border-bottom: 1px solid #e2e8f0; padding: 8px 10px; vertical-align: top;
+    }
+    .example {
+      border-top: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1;
+      padding: 12px 0; margin: 16px 0;
+    }
+    .example .ex-head {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #1e3a8a; margin-bottom: 6px;
+    }
+    .backlinks-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .bl-pill {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 11.5px; color: #1e3a8a; background: #eff6ff;
+      border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 5px;
+      text-decoration: none;
+    }
+    .bl-pill:hover { background: #dbeafe; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .page { margin: 0; box-shadow: none; border: none; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>NCERT Editorial Textbook</strong> · Class 11 Physics · Chapter 3 (6 Pages)</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="./learn-phys11-ch3-1.html" style="background:#eff6ff;color:#1d4ed8;border-color:#93c5fd;font-weight:600">1. Learn &amp; Practice (Deep)</a>
+      <a href="./notes-phys11-ch3.html" style="background:#fef3c7;color:#92400e;border-color:#fcd34d;font-weight:600">2. Paper Notes (Loose)</a>
+      <button onclick="window.print()">🖨️ Print / Save PDF</button>
+      <a href="../#/library">🎨 Excalidraw Board</a>
+      <a href="../#/note/11e6bdac91a0">← Vault Note</a>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <article class="page">
+    <div class="running-head">
+      <span>Class 11 · Physics · Part I</span>
+      <span>Chapter 3 · Motion in a Plane</span>
+    </div>
+    <div class="page-body">
+      <div class="ch-kicker">Chapter 03 &nbsp;·&nbsp; Two-Dimensional Kinematics</div>
+      <h1>Motion in a Plane</h1>
+      <p class="subtitle">Why a curved path through space is simply two straight-line motions running simultaneously on the same clock.</p>
+
+      <h2><span class="secnum">3.1</span> From a Line to a Plane: Why Vectors Exist</h2>
+      <p>In one dimension, direction is effortless: a single plus or minus sign tells you everything. Once a ball flies across a cricket field or a boat steers across a flowing river, two signs are no longer enough—direction varies continuously across $360^\circ$. A <strong>vector</strong> encodes both <em>magnitude</em> (how much) and <em>direction</em> (which way) as a single mathematical object.</p>
+      <p>The master trick of two-dimensional physics is <strong>orthogonal resolution</strong>: pick two perpendicular axes ($x$ and $y$), drop perpendicular shadows of any vector $\vec{A}$ onto them, and work with ordinary signed numbers $A_x$ and $A_y$ separately.</p>
+
+      <div class="figure">
+        <svg viewBox="0 0 640 235" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,sans-serif">
+          <defs>
+            <marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1e3a8a"/></marker>
+            <marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#047857"/></marker>
+            <marker id="arO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#b45309"/></marker>
+            <marker id="arK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#475569"/></marker>
+          </defs>
+          <!-- Left Panel: Orthogonal Resolution -->
+          <rect x="18" y="10" width="286" height="215" fill="#fcfdff" stroke="#e2e8f0" rx="4"/>
+          <text x="32" y="30" font-size="11" font-weight="700" fill="#475569">(a) ORTHOGONAL RESOLUTION</text>
+          <!-- Shaded right triangle -->
+          <polygon points="62,188 242,188 242,68" fill="#eff6ff" opacity="0.85"/>
+          <!-- Axes -->
+          <line x1="42" y1="188" x2="282" y2="188" stroke="#475569" stroke-width="1.3" marker-end="url(#arK)"/>
+          <line x1="62" y1="205" x2="62" y2="42" stroke="#475569" stroke-width="1.3" marker-end="url(#arK)"/>
+          <text x="286" y="192" font-size="11" font-style="italic" fill="#334155">x</text>
+          <text x="58" y="36" font-size="11" font-style="italic" fill="#334155">y</text>
+          <!-- Right angle square -->
+          <polyline points="232,188 232,178 242,178" fill="none" stroke="#64748b" stroke-width="1.1"/>
+          <!-- Angle arc -->
+          <path d="M 102,188 A 40,40 0 0,0 95,166" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+          <text x="108" y="178" font-size="12" font-style="italic" fill="#0f172a">θ</text>
+          <!-- Vectors -->
+          <line x1="62" y1="188" x2="240" y2="70" stroke="#1e3a8a" stroke-width="2.6" marker-end="url(#arB)"/>
+          <line x1="62" y1="188" x2="239" y2="188" stroke="#047857" stroke-width="2.4" marker-end="url(#arG)"/>
+          <line x1="242" y1="188" x2="242" y2="71" stroke="#b45309" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arO)"/>
+          <line x1="62" y1="68" x2="242" y2="68" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+          <!-- Labels -->
+          <text x="128" y="114" font-size="13" font-weight="700" fill="#1e3a8a">A</text>
+          <text x="122" y="207" font-size="11.5" font-weight="600" fill="#047857">Aₓ = A cos θ</text>
+          <text x="249" y="132" font-size="11.5" font-weight="600" fill="#b45309">Aᵧ =</text>
+          <text x="249" y="147" font-size="11.5" font-weight="600" fill="#b45309">A sin θ</text>
+          <text x="50" y="203" font-size="10.5" fill="#475569">O</text>
+
+          <!-- Right Panel: Parallelogram Law -->
+          <rect x="330" y="10" width="292" height="215" fill="#fcfdff" stroke="#e2e8f0" rx="4"/>
+          <text x="344" y="30" font-size="11" font-weight="700" fill="#475569">(b) PARALLELOGRAM ADDITION</text>
+          <!-- Parallelogram fill -->
+          <polygon points="365,182 495,182 575,92 445,92" fill="#fffbeb" opacity="0.7"/>
+          <line x1="495" y1="182" x2="575" y2="92" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="445" y1="92" x2="575" y2="92" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <!-- Extension for perpendicular drop -->
+          <line x1="495" y1="182" x2="575" y2="182" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="575" y1="182" x2="575" y2="92" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <polyline points="565,182 565,172 575,172" fill="none" stroke="#64748b" stroke-width="1"/>
+          <!-- Vectors -->
+          <line x1="365" y1="182" x2="493" y2="182" stroke="#047857" stroke-width="2.5" marker-end="url(#arG)"/>
+          <line x1="365" y1="182" x2="443" y2="94" stroke="#b45309" stroke-width="2.5" marker-end="url(#arO)"/>
+          <line x1="365" y1="182" x2="573" y2="93" stroke="#1e3a8a" stroke-width="2.8" marker-end="url(#arB)"/>
+          <!-- Angles -->
+          <path d="M 398,182 A 33,33 0 0,0 387,157" fill="none" stroke="#334155" stroke-width="1.1"/>
+          <text x="404" y="166" font-size="11" font-style="italic" fill="#0f172a">θ</text>
+          <text x="424" y="176" font-size="10.5" font-style="italic" fill="#1e3a8a">α</text>
+          <!-- Labels -->
+          <text x="424" y="200" font-size="12" font-weight="700" fill="#047857">A</text>
+          <text x="386" y="128" font-size="12" font-weight="700" fill="#b45309">B</text>
+          <text x="488" y="124" font-size="12.5" font-weight="700" fill="#1e3a8a">R = A + B</text>
+          <text x="518" y="198" font-size="10.5" fill="#475569">B cos θ</text>
+          <text x="580" y="142" font-size="10.5" fill="#b45309">B sin θ</text>
+        </svg>
+        <div class="figcap"><strong>Figure 3.1.</strong> (a) Resolving a vector $\vec{A}$ into perpendicular components $A_x = A\cos\theta$ and $A_y = A\sin\theta$ converts 2D geometry into algebra. (b) Dropping a perpendicular from the tip of $\vec{R}$ onto the extended line of $\vec{A}$ sets up the Pythagorean derivation of the Parallelogram Law.</div>
+      </div>
+
+      <h3>Derivation of the Parallelogram Law (From Figure 3.1b)</h3>
+      <p>In the large right triangle formed by $\vec{R}$, the base has length $A + B\cos\theta$ and the vertical leg has height $B\sin\theta$. Applying Pythagoras' theorem directly:</p>
+      <div class="eq-box">
+        $$R^2 = (A + B\cos\theta)^2 + (B\sin\theta)^2 = A^2 + 2AB\cos\theta + B^2(\cos^2\theta + \sin^2\theta)$$
+        $$R = \sqrt{A^2 + B^2 + 2AB\cos\theta}, \qquad \tan\alpha = \frac{B\sin\theta}{A + B\cos\theta}$$
+      </div>
+      <p>Notice the two extreme bounds immediately: when $\theta = 0^\circ$, $R_{\max} = A + B$; when $\theta = 180^\circ$, $R_{\min} = |A - B|$. Thus the magnitude of a sum always obeys $|A - B| \le |\vec{A} + \vec{B}| \le A + B$.</p>
+
+      <div class="trap-note">
+        <strong>Common Misconception:</strong> Students frequently write $|\vec{A} + \vec{B}| = |\vec{A}| + |\vec{B}|$. This is true <em>only</em> when both vectors point in the exact same direction ($\theta = 0^\circ$). In 2D, always add components independently: $\vec{A} + \vec{B} = (A_x + B_x)\hat{\imath} + (A_y + B_y)\hat{\jmath}$.
+      </div>
+    </div>
+    <div class="running-foot"><span>§3.1 · Vectors &amp; Resolution</span><span>Page 1 of 6</span></div>
+  </article>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <article class="page">
+    <div class="running-head">
+      <span>Class 11 · Physics · Part I</span>
+      <span>Chapter 3 · Motion in a Plane</span>
+    </div>
+    <div class="page-body">
+      <h2><span class="secnum">3.2</span> Relative Velocity in Two Dimensions</h2>
+      <p>Motion is always measured relative to an observer. If object $A$ moves with velocity $\vec{v}_A$ and observer $B$ moves with velocity $\vec{v}_B$ (both measured relative to the ground), then from $B$'s perspective $B$ feels stationary—which is equivalent to subtracting $\vec{v}_B$ from the entire universe:</p>
+      <div class="eq-box">
+        $$\vec{v}_{AB} = \vec{v}_A - \vec{v}_B = \vec{v}_A + (-\vec{v}_B)$$
+      </div>
+      <p>Notice the golden rule: to find how $A$ moves relative to $B$, <strong>reverse $\vec{v}_B$ and add it vectorially to $\vec{v}_A$</strong>. Two classic applications dominate both conceptual questions and real-world navigation.</p>
+
+      <div class="figure">
+        <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,sans-serif">
+          <defs>
+            <marker id="rB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1e3a8a"/></marker>
+            <marker id="rG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#047857"/></marker>
+            <marker id="rO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#b45309"/></marker>
+          </defs>
+          <!-- Panel (a): Shortest Time -->
+          <rect x="18" y="10" width="288" height="200" fill="#f0f9ff" stroke="#cbd5e1" rx="4"/>
+          <rect x="18" y="10" width="288" height="32" fill="#e2e8f0" rx="2"/>
+          <rect x="18" y="178" width="288" height="32" fill="#e2e8f0" rx="2"/>
+          <text x="30" y="30" font-size="11" font-weight="700" fill="#0f172a">(a) SHORTEST TIME (aim ⊥ to bank)</text>
+          <line x1="100" y1="178" x2="100" y2="46" stroke="#1e3a8a" stroke-width="2.4" marker-end="url(#rB)"/>
+          <line x1="100" y1="44" x2="192" y2="44" stroke="#b45309" stroke-width="2.2" marker-end="url(#rO)"/>
+          <line x1="100" y1="178" x2="193" y2="45" stroke="#047857" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#rG)"/>
+          <text x="48" y="114" font-size="11.5" font-weight="700" fill="#1e3a8a">v_br</text>
+          <text x="135" y="38" font-size="11" font-weight="700" fill="#b45309">v_r (drift)</text>
+          <text x="160" y="122" font-size="11.5" font-weight="700" fill="#047857">v_net</text>
+          <text x="100" y="198" text-anchor="middle" font-size="10.5" fill="#334155">Start</text>
+          <text x="200" y="198" text-anchor="middle" font-size="10.5" fill="#334155">width = d</text>
+
+          <!-- Panel (b): Shortest Path -->
+          <rect x="332" y="10" width="290" height="200" fill="#f0f9ff" stroke="#cbd5e1" rx="4"/>
+          <rect x="332" y="10" width="290" height="32" fill="#e2e8f0" rx="2"/>
+          <rect x="332" y="178" width="290" height="32" fill="#e2e8f0" rx="2"/>
+          <text x="344" y="30" font-size="11" font-weight="700" fill="#0f172a">(b) SHORTEST PATH (zero drift)</text>
+          <line x1="490" y1="178" x2="404" y2="46" stroke="#1e3a8a" stroke-width="2.4" marker-end="url(#rB)"/>
+          <line x1="402" y1="44" x2="488" y2="44" stroke="#b45309" stroke-width="2.2" marker-end="url(#rO)"/>
+          <line x1="490" y1="178" x2="490" y2="46" stroke="#047857" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#rG)"/>
+          <path d="M 490,145 A 33,33 0 0,0 472,150" fill="none" stroke="#334155" stroke-width="1.2"/>
+          <text x="470" y="138" font-size="11" font-style="italic" fill="#0f172a">θ</text>
+          <text x="405" y="122" font-size="11.5" font-weight="700" fill="#1e3a8a">v_br</text>
+          <text x="435" y="38" font-size="11" font-weight="700" fill="#b45309">v_r</text>
+          <text x="498" y="114" font-size="11.5" font-weight="700" fill="#047857">v_⊥ = √(v_br² − v_r²)</text>
+          <text x="490" y="198" text-anchor="middle" font-size="10.5" fill="#334155">Aim upstream: sin θ = v_r / v_br</text>
+        </svg>
+        <div class="figcap"><strong>Figure 3.2.</strong> Comparing the two river–boat strategies. In (a), the <em>entire</em> boat speed $v_{br}$ goes into crossing the width $d$, minimizing crossing time at the cost of downstream drift $x = v_r t_{\min}$. In (b), part of $v_{br}$ cancels the current so the net path is straight across—possible only when $v_{br} &gt; v_r$.</div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head">Worked Example 3.1 &nbsp;·&nbsp; River Crossing (Shortest Time vs. Shortest Path)</div>
+        <p>A swimmer with still-water speed $v_{br} = 5\text{ m/s}$ crosses a river of width $d = 200\text{ m}$ flowing at $v_r = 3\text{ m/s}$. Find (a) the minimum time and drift, and (b) the heading and time for zero drift.</p>
+        <p><strong>Solution:</strong> (a) Pointing perpendicular to the flow puts all $5\text{ m/s}$ into crossing $d$:
+        $$t_{\min} = \frac{d}{v_{br}} = \frac{200}{5} = 40\text{ s}, \qquad \text{drift} = v_r \, t_{\min} = 3 \times 40 = 120\text{ m}.$$
+        (b) To cancel the $3\text{ m/s}$ rightward drift, aim upstream at angle $\theta$ to the normal such that $v_{br}\sin\theta = v_r$:
+        $$\sin\theta = \frac{3}{5} \implies \theta = 37^\circ \text{ upstream}, \qquad v_\perp = \sqrt{5^2 - 3^2} = 4\text{ m/s}, \qquad t = \frac{200}{4} = 50\text{ s}.$$
+        Notice the physical trade-off: zero drift takes $10\text{ s}$ longer because only $4\text{ m/s}$ remains for crossing the width.</p>
+      </div>
+
+      <h3>Rain–Man Problem (Same Vector Principle)</h3>
+      <p>If rain falls vertically at $\vec{v}_r = -v_r\hat{\jmath}$ and a person walks horizontally at $\vec{v}_m = +v_m\hat{\imath}$, then the rain relative to the person is $\vec{v}_{rm} = \vec{v}_r - \vec{v}_m = -v_m\hat{\imath} - v_r\hat{\jmath}$. The rain appears slanted toward the walker, so the umbrella must be tilted forward at angle $\tan\theta = \frac{v_m}{v_r}$ from the vertical.</p>
+    </div>
+    <div class="running-foot"><span>§3.2 · Relative Velocity in 2D</span><span>Page 2 of 6</span></div>
+  </article>
+
+  <!-- ==================== PAGE 3 ==================== -->
+  <article class="page">
+    <div class="running-head">
+      <span>Class 11 · Physics · Part I</span>
+      <span>Chapter 3 · Motion in a Plane</span>
+    </div>
+    <div class="page-body">
+      <h2><span class="secnum">3.3</span> Projectile Motion: The Independence Principle</h2>
+      <p>Throw a ball forward at an angle $\theta$ above flat ground (ignoring air resistance). Its path looks like a smooth curved arch—yet gravity pulls <em>purely downward</em>. Horizontal motion and vertical motion never interfere with each other:</p>
+      <p>As Galileo famously realized, a bullet fired horizontally and an identical bullet dropped straight down from the same height hit the ground at the <strong>exact same instant</strong>. Gravity alters only $v_y$; the horizontal velocity $v_x$ stays frozen at $u\cos\theta$ from launch to impact.</p>
+
+      <div class="figure">
+        <svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,sans-serif">
+          <defs>
+            <marker id="pG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#047857"/></marker>
+            <marker id="pO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#b45309"/></marker>
+            <marker id="pR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#dc2626"/></marker>
+            <marker id="pK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#475569"/></marker>
+          </defs>
+          <!-- Ground & y-axis -->
+          <line x1="36" y1="206" x2="612" y2="206" stroke="#475569" stroke-width="1.5" marker-end="url(#pK)"/>
+          <line x1="56" y1="220" x2="56" y2="24" stroke="#475569" stroke-width="1.5" marker-end="url(#pK)"/>
+          <text x="617" y="210" font-size="11" font-style="italic" fill="#334155">x</text>
+          <text x="52" y="18" font-size="11" font-style="italic" fill="#334155">y</text>
+
+          <!-- Parabola curve: from (56,206) to (556,206), apex at (306,62) -->
+          <path d="M 56,206 Q 306,-82 556,206" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="6,4"/>
+
+          <!-- Height & Range guides -->
+          <line x1="306" y1="62" x2="306" y2="206" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="313" y="140" font-size="11.5" font-weight="700" fill="#334155">H</text>
+          <text x="306" y="226" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Range  R = (u cos θ) · T</text>
+
+          <!-- t = 0 -->
+          <circle cx="56" cy="206" r="4.5" fill="#0f172a"/>
+          <line x1="56" y1="206" x2="108" y2="206" stroke="#047857" stroke-width="2.2" marker-end="url(#pG)"/>
+          <line x1="56" y1="206" x2="56" y2="146" stroke="#b45309" stroke-width="2.2" marker-end="url(#pO)"/>
+          <text x="72" y="220" font-size="10" font-weight="600" fill="#047857">vₓ</text>
+          <text x="34" y="168" font-size="10" font-weight="600" fill="#b45309">uᵧ</text>
+          <text x="56" y="238" text-anchor="middle" font-size="9.5" fill="#64748b">t = 0</text>
+
+          <!-- t = T/4 -->
+          <circle cx="181" cy="98" r="4.5" fill="#0f172a"/>
+          <line x1="181" y1="98" x2="233" y2="98" stroke="#047857" stroke-width="2.2" marker-end="url(#pG)"/>
+          <line x1="181" y1="98" x2="181" y2="66" stroke="#b45309" stroke-width="2.2" marker-end="url(#pO)"/>
+          <text x="163" y="80" font-size="9.5" fill="#b45309">½uᵧ</text>
+          <text x="181" y="120" text-anchor="middle" font-size="9.5" fill="#64748b">t = T/4</text>
+
+          <!-- t = T/2 (APEX) -->
+          <circle cx="306" cy="62" r="5" fill="#1e3a8a"/>
+          <line x1="306" y1="62" x2="358" y2="62" stroke="#047857" stroke-width="2.2" marker-end="url(#pG)"/>
+          <line x1="306" y1="62" x2="306" y2="96" stroke="#dc2626" stroke-width="2.2" marker-end="url(#pR)"/>
+          <text x="306" y="46" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">vᵧ = 0,  v = u cos θ</text>
+          <text x="313" y="92" font-size="10" font-weight="700" fill="#dc2626">a = g ↓</text>
+
+          <!-- t = 3T/4 -->
+          <circle cx="431" cy="98" r="4.5" fill="#0f172a"/>
+          <line x1="431" y1="98" x2="483" y2="98" stroke="#047857" stroke-width="2.2" marker-end="url(#pG)"/>
+          <line x1="431" y1="98" x2="431" y2="130" stroke="#b45309" stroke-width="2.2" marker-end="url(#pO)"/>
+          <text x="404" y="124" font-size="9.5" fill="#b45309">−½uᵧ</text>
+          <text x="431" y="88" text-anchor="middle" font-size="9.5" fill="#64748b">t = 3T/4</text>
+
+          <!-- t = T -->
+          <circle cx="556" cy="206" r="4.5" fill="#0f172a"/>
+          <line x1="556" y1="206" x2="608" y2="206" stroke="#047857" stroke-width="2.2" marker-end="url(#pG)"/>
+          <line x1="556" y1="146" x2="556" y2="203" stroke="#b45309" stroke-width="2.2" marker-end="url(#pO)"/>
+          <text x="564" y="176" font-size="10" font-weight="600" fill="#b45309">−uᵧ</text>
+          <text x="556" y="238" text-anchor="middle" font-size="9.5" fill="#64748b">t = T</text>
+
+          <!-- Legend -->
+          <text x="520" y="28" font-size="10" font-weight="600" fill="#047857">━ vₓ (constant)</text>
+          <text x="520" y="42" font-size="10" font-weight="600" fill="#b45309">━ vᵧ (changes by −gt)</text>
+          <text x="520" y="56" font-size="10" font-weight="600" fill="#dc2626">━ g (always downward)</text>
+        </svg>
+        <div class="figcap"><strong>Figure 3.3.</strong> Five-snapshot motion diagram of an oblique projectile. Observe that every green horizontal arrow $v_x$ has the exact same length throughout flight, while the orange vertical arrow $v_y$ shrinks linearly to zero at the apex ($t = T/2$) and reverses symmetrically on the way down.</div>
+      </div>
+
+      <h3>The Two-Channel Kinematic Equations</h3>
+      <p>Choosing the launch point as the origin $(0,0)$, with $+x$ horizontal and $+y$ vertically upward, the initial velocity decomposes as $u_x = u\cos\theta$ and $u_y = u\sin\theta$. Because $a_x = 0$ and $a_y = -g$, the 1D constant-acceleration equations apply independently to each axis:</p>
+      <table class="ed">
+        <thead>
+          <tr><th>Quantity</th><th>Horizontal Axis ($x$) &nbsp;·&nbsp; $a_x = 0$</th><th>Vertical Axis ($y$) &nbsp;·&nbsp; $a_y = -g$</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Initial velocity</strong></td><td>$u_x = u\cos\theta$</td><td>$u_y = u\sin\theta$</td></tr>
+          <tr><td><strong>Velocity at time $t$</strong></td><td>$v_x(t) = u\cos\theta$ &nbsp;(constant)</td><td>$v_y(t) = u\sin\theta - gt$</td></tr>
+          <tr><td><strong>Position at time $t$</strong></td><td>$x(t) = (u\cos\theta)\,t$</td><td>$y(t) = (u\sin\theta)\,t - \tfrac{1}{2}gt^2$</td></tr>
+          <tr><td><strong>Speed–position link</strong></td><td>$v_x^2 = u_x^2$</td><td>$v_y^2 = u_y^2 - 2gy$</td></tr>
+        </tbody>
+      </table>
+
+      <div class="trap-note">
+        <strong>Apex Trap:</strong> At the highest point ($t = T/2$), the ball pauses <em>vertically</em> ($v_y = 0$), so its speed is minimum ($v_{\min} = u\cos\theta$), <strong>not zero</strong> (unless $\theta = 90^\circ$). And its acceleration is still $\vec{a} = -g\hat{\jmath}$ downward—if acceleration were zero, it would float off in a straight horizontal line!
+      </div>
+    </div>
+    <div class="running-foot"><span>§3.3 · Projectile Independence Principle</span><span>Page 3 of 6</span></div>
+  </article>
+
+  <!-- ==================== PAGE 4 ==================== -->
+  <article class="page">
+    <div class="running-head">
+      <span>Class 11 · Physics · Part I</span>
+      <span>Chapter 3 · Motion in a Plane</span>
+    </div>
+    <div class="page-body">
+      <h2><span class="secnum">3.4</span> Complete Derivations: $T$, $H$, $R$ &amp; Trajectory</h2>
+      <p>Every projectile formula follows in two lines by asking the right physical question of the two-channel equations on Page 3.</p>
+
+      <h3>1. Time of Flight ($T$) &nbsp;—&nbsp; "When does the projectile return to $y = 0$?"</h3>
+      <div class="eq-box">
+        $$y(T) = (u\sin\theta)T - \tfrac{1}{2}gT^2 = 0 \implies T\!\left(u\sin\theta - \tfrac{1}{2}gT\right) = 0 \implies T = \frac{2u\sin\theta}{g}$$
+      </div>
+      <p>The solution $T = 0$ is the launch instant. Because the flight is symmetric without air drag, the time to climb to the apex is $t_H = T/2 = \frac{u\sin\theta}{g}$.</p>
+
+      <h3>2. Maximum Height ($H$) &nbsp;—&nbsp; "How high is it when $v_y = 0$?"</h3>
+      <div class="eq-box">
+        $$0 = (u\sin\theta)^2 - 2gH \implies H = \frac{u^2\sin^2\theta}{2g}$$
+      </div>
+
+      <h3>3. Horizontal Range ($R$) &nbsp;—&nbsp; "How far along $x$ does it travel in time $T$?"</h3>
+      <div class="eq-box">
+        $$R = u_x \cdot T = (u\cos\theta)\left(\frac{2u\sin\theta}{g}\right) = \frac{u^2(2\sin\theta\cos\theta)}{g} = \frac{u^2\sin 2\theta}{g}$$
+      </div>
+      <p>Since $\sin 2\theta \le 1$, range achieves its maximum $R_{\max} = \frac{u^2}{g}$ when $2\theta = 90^\circ$, i.e., $\theta = 45^\circ$. Furthermore, replacing $\theta$ by $(90^\circ - \theta)$ gives $\sin(180^\circ - 2\theta) = \sin 2\theta$, proving that <strong>complementary launch angles produce the exact same range</strong>. Comparing $R$ and $H$ yields the elegant ratio $\dfrac{R}{H} = 4\cot\theta$ (so at $45^\circ$, $R_{\max} = 4H$).</p>
+
+      <div class="figure">
+        <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,sans-serif">
+          <line x1="40" y1="162" x2="608" y2="162" stroke="#475569" stroke-width="1.4"/>
+          <line x1="56" y1="174" x2="56" y2="16" stroke="#475569" stroke-width="1.4"/>
+          <!-- 45 deg: R_max (56 -> 556, apex at 306, y=38) -->
+          <path d="M 56,162 Q 306,-86 556,162" fill="none" stroke="#1e3a8a" stroke-width="2.4"/>
+          <!-- 30 deg & 60 deg: R = 0.866 R_max (56 -> 489) -->
+          <path d="M 56,162 Q 272,62 489,162" fill="none" stroke="#047857" stroke-width="2" stroke-dasharray="6,3"/>
+          <path d="M 56,162 Q 272,-158 489,162" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="6,3"/>
+          <!-- Labels -->
+          <text x="315" y="34" font-size="11" font-weight="700" fill="#1e3a8a">θ = 45°  (R_max = u²/g = 4H)</text>
+          <text x="272" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">θ = 30°  (low, short T)</text>
+          <text x="150" y="32" font-size="11" font-weight="700" fill="#b45309">θ = 60°  (high, long T)</text>
+          <circle cx="489" cy="162" r="4" fill="#0f172a"/>
+          <text x="489" y="179" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">Same R (30° &amp; 60°)</text>
+          <text x="556" y="179" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e3a8a">R_max</text>
+        </svg>
+        <div class="figcap"><strong>Figure 3.4.</strong> For fixed launch speed $u$, $\theta = 45^\circ$ maximizes horizontal range. Complementary pairs ($\theta$ and $90^\circ - \theta$, here $30^\circ$ and $60^\circ$) land at the same point $R$, though the steeper trajectory reaches a much higher apex and stays airborne longer.</div>
+      </div>
+
+      <h3>4. Equation of Trajectory &nbsp;—&nbsp; "What is the geometric shape of the path?"</h3>
+      <p>Eliminate time $t$ by solving the horizontal equation for $t = \dfrac{x}{u\cos\theta}$ and substituting into $y(t)$:</p>
+      <div class="eq-box">
+        $$y = (u\sin\theta)\!\left(\frac{x}{u\cos\theta}\right) - \frac{1}{2}g\!\left(\frac{x}{u\cos\theta}\right)^2 = x\tan\theta - \frac{gx^2}{2u^2\cos^2\theta} = x\tan\theta\!\left(1 - \frac{x}{R}\right)$$
+      </div>
+      <p>Because $y$ is quadratic in $x$ with a negative leading coefficient ($y = ax - bx^2$), the path of any projectile under uniform gravity is strictly a <strong>parabola</strong> opening downward.</p>
+    </div>
+    <div class="running-foot"><span>§3.4 · Projectile Derivations &amp; Trajectory</span><span>Page 4 of 6</span></div>
+  </article>
+
+  <!-- ==================== PAGE 5 ==================== -->
+  <article class="page">
+    <div class="running-head">
+      <span>Class 11 · Physics · Part I</span>
+      <span>Chapter 3 · Motion in a Plane</span>
+    </div>
+    <div class="page-body">
+      <h2><span class="secnum">3.5</span> Uniform Circular Motion (UCM)</h2>
+      <p>Suppose a particle moves around a circle of radius $r$ at a <em>constant speed</em> $v$. Is its acceleration zero? <strong>No!</strong> Velocity is a vector: even if its length stays constant, its direction turns continuously tangent to the circle. Any change in velocity—even pure turning—requires acceleration.</p>
+
+      <div class="figure">
+        <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,sans-serif">
+          <defs>
+            <marker id="cB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1e3a8a"/></marker>
+            <marker id="cG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#047857"/></marker>
+            <marker id="cR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#dc2626"/></marker>
+          </defs>
+          <!-- Panel (a): Position circle -->
+          <rect x="20" y="10" width="286" height="190" fill="#fcfdff" stroke="#e2e8f0" rx="4"/>
+          <text x="34" y="30" font-size="11" font-weight="700" fill="#475569">(a) POSITION TRIANGLE (circle radius r)</text>
+          <circle cx="150" cy="120" r="64" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <circle cx="150" cy="120" r="3" fill="#0f172a"/>
+          <line x1="150" y1="120" x2="213" y2="120" stroke="#1e3a8a" stroke-width="2" marker-end="url(#cB)"/>
+          <line x1="150" y1="120" x2="188" y2="69" stroke="#1e3a8a" stroke-width="2" marker-end="url(#cB)"/>
+          <line x1="214" y1="120" x2="189" y2="70" stroke="#dc2626" stroke-width="2" marker-end="url(#cR)"/>
+          <!-- Tangent velocities -->
+          <line x1="214" y1="120" x2="214" y2="82" stroke="#047857" stroke-width="2" marker-end="url(#cG)"/>
+          <text x="178" y="135" font-size="11" font-weight="700" fill="#1e3a8a">r₁</text>
+          <text x="155" y="92" font-size="11" font-weight="700" fill="#1e3a8a">r₂</text>
+          <text x="204" y="98" font-size="11" font-weight="700" fill="#dc2626">Δr</text>
+          <text x="220" y="98" font-size="11" font-weight="700" fill="#047857">v₁</text>
+          <text x="170" y="114" font-size="10.5" font-style="italic" fill="#0f172a">Δθ</text>
+          <text x="135" y="136" font-size="10" fill="#475569">O</text>
+
+          <!-- Panel (b): Velocity triangle -->
+          <rect x="332" y="10" width="288" height="190" fill="#fcfdff" stroke="#e2e8f0" rx="4"/>
+          <text x="346" y="30" font-size="11" font-weight="700" fill="#475569">(b) SIMILAR VELOCITY TRIANGLE</text>
+          <line x1="470" y1="168" x2="470" y2="62" stroke="#047857" stroke-width="2.4" marker-end="url(#cG)"/>
+          <line x1="470" y1="168" x2="395" y2="92" stroke="#047857" stroke-width="2.4" marker-end="url(#cG)"/>
+          <line x1="470" y1="62" x2="397" y2="90" stroke="#dc2626" stroke-width="2.4" marker-end="url(#cR)"/>
+          <text x="478" y="122" font-size="11.5" font-weight="700" fill="#047857">v₁</text>
+          <text x="415" y="142" font-size="11.5" font-weight="700" fill="#047857">v₂</text>
+          <text x="418" y="68" font-size="11.5" font-weight="700" fill="#dc2626">Δv (inward!)</text>
+          <text x="448" y="138" font-size="10.5" font-style="italic" fill="#0f172a">Δθ</text>
+          <text x="470" y="185" text-anchor="middle" font-size="10.5" fill="#475569">As Δt → 0,  Δv ⊥ v₁ (points straight to center)</text>
+        </svg>
+        <div class="figcap"><strong>Figure 3.5.</strong> Geometric proof of centripetal acceleration. Because $\vec{v} \perp \vec{r}$ at every instant, when $\vec{r}$ rotates by $\Delta\theta$, $\vec{v}$ rotates by the exact same $\Delta\theta$. The two isosceles triangles are therefore similar: $|\Delta\vec{v}| / v = |\Delta\vec{r}| / r$.</div>
+      </div>
+
+      <h3>Derivation of Centripetal Acceleration</h3>
+      <p>From the similar isosceles triangles in Figure 3.5, dividing both sides by the elapsed time $\Delta t$ and taking the limit $\Delta t \to 0$:</p>
+      <div class="eq-box">
+        $$\frac{|\Delta\vec{v}|}{\Delta t} = \frac{v}{r}\frac{|\Delta\vec{r}|}{\Delta t} \xrightarrow{\Delta t \to 0} a_c = \frac{v}{r}\cdot v = \frac{v^2}{r} = \omega^2 r$$
+      </div>
+      <p>Here the angular speed is $\omega = \frac{d\theta}{dt} = \frac{2\pi}{T} = 2\pi\nu$, linked to linear speed by $v = \omega r$. Because $\Delta\vec{v}$ points strictly toward the center as $\Delta\theta \to 0$, we call $\vec{a}_c$ <strong>centripetal</strong> ("center-seeking") acceleration.</p>
+
+      <h3>Non-Uniform Circular Motion (When Speed Also Changes)</h3>
+      <p>If a particle speeds up or slows down while turning, its total acceleration splits neatly into two perpendicular components: <strong>centripetal</strong> $a_c = v^2/r$ (turns the direction) and <strong>tangential</strong> $a_t = dv/dt$ (changes the speed):</p>
+      <div class="eq-box">
+        $$a_{\text{net}} = \sqrt{a_c^2 + a_t^2} = \sqrt{\left(\frac{v^2}{r}\right)^2 + \left(\frac{dv}{dt}\right)^2}$$
+      </div>
+    </div>
+    <div class="running-foot"><span>§3.5 · Uniform &amp; Non-Uniform Circular Motion</span><span>Page 5 of 6</span></div>
+  </article>
+
+  <!-- ==================== PAGE 6 ==================== -->
+  <article class="page">
+    <div class="running-head">
+      <span>Class 11 · Physics · Part I</span>
+      <span>Chapter 3 · Motion in a Plane</span>
+    </div>
+    <div class="page-body">
+      <h2><span class="secnum">3.6</span> Mastery Problems &amp; Connections Forward</h2>
+
+      <div class="example">
+        <div class="ex-head">Problem 3.2 &nbsp;·&nbsp; Oblique Projectile Speed &amp; Height</div>
+        <p>A ball is launched from level ground with speed $u = 20\text{ m/s}$ at $\theta = 30^\circ$ ($g = 10\text{ m/s}^2$). Find $T$, $H$, $R$, and the ball's speed at the highest point.</p>
+        <p><strong>Solution:</strong> Resolve first: $u_x = 20\cos 30^\circ = 10\sqrt{3} \approx 17.32\text{ m/s}$, and $u_y = 20\sin 30^\circ = 10\text{ m/s}$.<br/>
+        $$T = \frac{2u_y}{g} = \frac{20}{10} = 2\text{ s}, \qquad H = \frac{u_y^2}{2g} = \frac{100}{20} = 5\text{ m}, \qquad R = u_x T = 17.32 \times 2 \approx 34.6\text{ m}.$$
+        At the highest point, $v_y = 0$, so speed equals $v_x = 17.32\text{ m/s}$.</p>
+      </div>
+
+      <div class="example">
+        <div class="ex-head">Problem 3.3 &nbsp;·&nbsp; Non-Uniform Circular Motion</div>
+        <p>A cyclist rounds a curve of radius $r = 25\text{ m}$ at speed $v = 10\text{ m/s}$ while accelerating tangentially at $a_t = 3\text{ m/s}^2$. Find the magnitude of total acceleration.</p>
+        <p><strong>Solution:</strong> Centripetal acceleration is $a_c = \frac{v^2}{r} = \frac{100}{25} = 4\text{ m/s}^2$. Since $a_c \perp a_t$:
+        $$a_{\text{net}} = \sqrt{a_c^2 + a_t^2} = \sqrt{4^2 + 3^2} = 5\text{ m/s}^2.$$
+        <em>(Notice the classic $3\text{–}4\text{–}5$ right triangle!)</em></p>
+      </div>
+
+      <h3>Where Chapter 3 Reappears in Class 12 (Synergy Bridge)</h3>
+      <table class="ed">
+        <thead><tr><th>Class 12 Topic</th><th>Exact Mathematical Twin from Chapter 3</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ch 1 · Electric Charges &amp; Fields</strong></td><td>A charge entering a uniform perpendicular $\vec{E}$-field experiences constant $a_y = qE/m$ and $a_x = 0$ — <strong>identical parabolic projectile motion!</strong></td></tr>
+          <tr><td><strong>Ch 4 · Moving Charges &amp; Magnetism</strong></td><td>A charge entering a uniform perpendicular $\vec{B}$-field feels force $q\vec{v}\times\vec{B} \perp \vec{v}$ — <strong>pure Uniform Circular Motion</strong> with $r = \frac{mv}{qB}$.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Spaced Retrieval Check</h3>
+      <p style="font-size:13px;font-family:-apple-system,sans-serif">☐ Day 1 &nbsp;&nbsp; ☐ Day 3 &nbsp;&nbsp; ☐ Day 7 &nbsp;&nbsp; ☐ Day 21 &nbsp;&nbsp; — <em>Cover pages 3–5 and derive $R = \frac{u^2\sin 2\theta}{g}$ and $a_c = \frac{v^2}{r}$ on blank paper.</em></p>
+
+      <h3 style="margin-top:26px">Connected Notes &amp; Live Vault Backlinks</h3>
+      <div id="backlinksBox" style="font-family:-apple-system,sans-serif;font-size:12px;color:#64748b">Loading live Obsidian backlinks…</div>
+    </div>
+    <div class="running-foot"><span>§3.6 · Worked Mastery &amp; Backlinks</span><span>Page 6 of 6</span></div>
+  </article>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
+          throwOnError: false,
+        });
+      }
+      try {
+        const res = await fetch('../data/notes/11e6bdac91a0.json');
+        if (res.ok) {
+          const data = await res.json();
+          const bl = data.backlinks || [];
+          document.getElementById('backlinksBox').innerHTML =
+            '<strong>' + bl.length + ' notes link to Chapter 3:</strong>' +
+            '<div class="backlinks-grid">' +
+            bl.map((b) => '<a class="bl-pill" href="../#/note/' + b.id + '">' + b.title + '</a>').join('') +
+            '</div>';
+        }
+      } catch {}
+    });
+  </script>
+</body>
+</html>

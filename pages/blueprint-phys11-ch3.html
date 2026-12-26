@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Gap Stage 0–3 Blueprint · Class 11 Physics Ch 3</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #e5e7eb; color: #111827;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      line-height: 1.58; padding-bottom: 80px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
+      border-bottom: 1px solid #cbd5e1; padding: 10px 22px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      font-size: 12.5px;
+    }
+    .topbar a {
+      text-decoration: none; color: #334155; padding: 5px 10px;
+      border: 1px solid #cbd5e1; border-radius: 7px; background: #fff;
+    }
+    .topbar a.active { background: #eef2ff; color: #3730a3; border-color: #a5b4fc; font-weight: 600; }
+    .topbar a:hover { background: #f8fafc; }
+    .sheet {
+      width: 210mm; max-width: calc(100% - 24px); margin: 24px auto;
+      background: #ffffff; padding: 40px 48px 44px;
+      border: 1px solid #e2e8f0; border-radius: 3px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05), 0 16px 36px rgba(0,0,0,0.08);
+    }
+    .sheet-head {
+      display: flex; justify-content: space-between; font-size: 10.5px;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #64748b;
+      border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 18px;
+    }
+    .kicker {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.09em;
+      text-transform: uppercase; color: #4338ca; margin-bottom: 4px;
+    }
+    h1 { font-size: 28px; line-height: 1.18; margin: 0 0 8px; color: #0f172a; }
+    .lead { font-size: 14.5px; color: #475569; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 2px solid #0f172a; }
+    h2 { font-size: 18px; margin: 22px 0 8px; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+    .pill {
+      display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 999px;
+    }
+    .p-s0 { background: #e0e7ff; color: #3730a3; }
+    .p-s1 { background: #dbeafe; color: #1e40af; }
+    .p-s2 { background: #dcfce7; color: #166534; }
+    .p-s3 { background: #fef3c7; color: #92400e; }
+    .p-sys { background: #f3e8ff; color: #6b21a8; }
+
+    .principle-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0;
+    }
+    .pcard {
+      border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 12px; background: #f8fafc;
+      font-size: 12.2px;
+    }
+    .pcard strong { display: block; color: #0f172a; margin-bottom: 3px; font-size: 12.6px; }
+
+    .dag-wrap {
+      margin: 14px 0; padding: 12px; border: 1px solid #e2e8f0; border-radius: 6px; background: #fcfdff;
+    }
+    .dag-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+    table.atom {
+      width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 12.3px;
+    }
+    table.atom th {
+      text-align: left; padding: 7px 9px; background: #f1f5f9;
+      border-top: 1.5px solid #0f172a; border-bottom: 1px solid #94a3b8;
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #334155;
+    }
+    table.atom td {
+      padding: 7px 9px; border-bottom: 1px solid #e2e8f0; vertical-align: top;
+    }
+    .code-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; font-weight: 700; color: #1e3a8a;
+      background: #eff6ff; padding: 1px 5px; border-radius: 4px; white-space: nowrap;
+    }
+    .ladder-item {
+      border: 1px solid #e2e8f0; border-left: 3.5px solid #1d4ed8;
+      border-radius: 5px; padding: 9px 13px; margin: 8px 0; background: #fcfdff;
+      font-size: 12.6px;
+    }
+    .ladder-item .lh {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+      font-weight: 700; color: #0f172a; margin-bottom: 3px;
+    }
+    .ladder-item .meta {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 5px;
+      padding-top: 5px; border-top: 1px dashed #e2e8f0; font-size: 11.8px; color: #334155;
+    }
+    .rung {
+      border: 1px solid #bbf7d0; border-left: 3.5px solid #16a34a;
+      border-radius: 5px; padding: 9px 13px; margin: 8px 0; background: #f7fdf9;
+      font-size: 12.6px;
+    }
+    .rung strong { color: #166534; }
+    .stress-box {
+      border: 1px solid #fde68a; border-left: 3.5px solid #d97706;
+      border-radius: 5px; padding: 9px 13px; margin: 8px 0; background: #fffdf5;
+      font-size: 12.6px;
+    }
+    .stress-box strong { color: #92400e; }
+    .transfer-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0;
+      font-size: 12.2px;
+    }
+    .tcard {
+      border: 1px solid #e9d5ff; background: #faf5ff; border-radius: 5px; padding: 8px 11px;
+    }
+    .tcard strong { color: #6b21a8; }
+    @media (max-width: 720px) {
+      .sheet { padding: 24px 18px; }
+      .principle-grid, .ladder-item .meta, .transfer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><a href="../#/" style="text-decoration:none;background:#0f172a;color:#fff;padding:5px 10px;border-radius:7px;font-weight:700;font-family:-apple-system,sans-serif;font-size:12px">← NCERT Atlas</a>
+    <div><strong>Zero-Gap Architecture</strong> · Stage 0–3 Atomic Breakdown</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <a class="active" href="./blueprint-phys11-ch3.html">0. Zero-Gap Map</a>
+      <a href="./learn-phys11-ch3-1.html">1a. Lesson 3.1 (Vectors)</a>
+      <a href="./learn-phys11-ch3-2.html">1b. Lesson 3.2–3.3 (Projectiles)</a>
+      <a href="./notes-phys11-ch3.html">2. Paper Notes (Loose)</a>
+      <a href="./textbook-phys11-ch3.html">3. Editorial Textbook</a>
+      <a href="../#/note/11e6bdac91a0">4. Vault Note</a>
+    </div>
+  </div>
+
+  <!-- ==================== SHEET 1: THE ZERO-GAP SYSTEM ==================== -->
+  <article class="sheet">
+    <div class="sheet-head">
+      <span>First-Principles &amp; Systems Thinking Standard</span>
+      <span>Sheet 1 of 4 · System Map</span>
+    </div>
+    <div class="kicker">How We Eliminate Every Possible Learning Gap</div>
+    <h1>Stage 0–3 Zero-Gap Blueprint (Ch 3 · Motion in a Plane)</h1>
+    <p class="lead">Instead of jumping straight into big lessons or condensed notes, every chapter is decomposed into <strong>atomic micro-steps</strong> where <em>no step introduces two new ideas at once</em> and <em>every hidden prerequisite is audited and repairable</em>.</p>
+
+    <div class="principle-grid">
+      <div class="pcard">
+        <strong>1. Zero Hidden Leaps</strong>
+        If a step uses a Class 7–10 rule (like $\cos^2\theta+\sin^2\theta=1$ or $3\text{-}4\text{-}5$), it is explicitly listed in Stage 0 with a 30-second repair.
+      </div>
+      <div class="pcard">
+        <strong>2. One Axiom Per Step</strong>
+        Stage 1 breaks a topic into small atomic rungs. You only advance once you see <em>why the previous step broke</em> and <em>why the new rule is legal</em>.
+      </div>
+      <div class="pcard">
+        <strong>3. Faded Scaffolding</strong>
+        Stage 2 never dumps hard problems on you immediately—it walks through 5 rungs: <em>Spot → Model → Fill-1-Gap → Solve → Invert</em>.
+      </div>
+    </div>
+
+    <h2><span class="pill p-sys">System DAG</span> How the Entire Chapter Decomposes (No Jumps Allowed)</h2>
+    <div class="dag-wrap">
+      <svg viewBox="0 0 700 170" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,sans-serif">
+        <defs>
+          <marker id="dArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#475569"/></marker>
+        </defs>
+        <!-- Node 0 -->
+        <rect x="10" y="54" width="102" height="62" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+        <text x="61" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="#312e81">STAGE 0</text>
+        <text x="61" y="92" text-anchor="middle" font-size="11" font-weight="600" fill="#1e1b4b">7 Root Tools</text>
+        <text x="61" y="106" text-anchor="middle" font-size="9.5" fill="#4338ca">(Class 6–10)</text>
+        <!-- Node 1 -->
+        <rect x="142" y="54" width="112" height="62" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="198" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">UNIT 3.1</text>
+        <text x="198" y="92" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Vector System</text>
+        <text x="198" y="106" text-anchor="middle" font-size="9.5" fill="#1d4ed8">12 Atomic Steps</text>
+        <!-- Node 2 -->
+        <rect x="284" y="54" width="112" height="62" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="340" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">UNIT 3.2</text>
+        <text x="340" y="92" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">2D Kinematics</text>
+        <text x="340" y="106" text-anchor="middle" font-size="9.5" fill="#1d4ed8">r, v, a on Clock t</text>
+        <!-- Node 3a: Projectile -->
+        <rect x="430" y="12" width="122" height="46" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="491" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">UNIT 3.3</text>
+        <text x="491" y="47" text-anchor="middle" font-size="10.5" font-weight="600" fill="#14532d">Projectile Motion</text>
+        <!-- Node 3b: Relative -->
+        <rect x="430" y="64" width="122" height="44" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="491" y="83" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">UNIT 3.4</text>
+        <text x="491" y="97" text-anchor="middle" font-size="10.5" font-weight="600" fill="#14532d">River / Rain (v_AB)</text>
+        <!-- Node 3c: UCM -->
+        <rect x="430" y="114" width="122" height="44" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="491" y="133" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">UNIT 3.5</text>
+        <text x="491" y="147" text-anchor="middle" font-size="10.5" font-weight="600" fill="#14532d">Circular Motion</text>
+        <!-- Node 4: Stage 4/5 -->
+        <rect x="582" y="54" width="108" height="62" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+        <text x="636" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">STAGE 4–5</text>
+        <text x="636" y="92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#451a03">Paper Notes +</text>
+        <text x="636" y="106" text-anchor="middle" font-size="9.5" fill="#92400e">Recall &amp; Links</text>
+        <!-- Arrows -->
+        <line x1="112" y1="85" x2="140" y2="85" stroke="#475569" stroke-width="1.6" marker-end="url(#dArr)"/>
+        <line x1="254" y1="85" x2="282" y2="85" stroke="#475569" stroke-width="1.6" marker-end="url(#dArr)"/>
+        <line x1="396" y1="74" x2="428" y2="38" stroke="#475569" stroke-width="1.5" marker-end="url(#dArr)"/>
+        <line x1="396" y1="85" x2="428" y2="85" stroke="#475569" stroke-width="1.5" marker-end="url(#dArr)"/>
+        <line x1="396" y1="96" x2="428" y2="132" stroke="#475569" stroke-width="1.5" marker-end="url(#dArr)"/>
+        <line x1="552" y1="38" x2="580" y2="74" stroke="#475569" stroke-width="1.5" marker-end="url(#dArr)"/>
+        <line x1="552" y1="85" x2="580" y2="85" stroke="#475569" stroke-width="1.5" marker-end="url(#dArr)"/>
+        <line x1="552" y1="132" x2="580" y2="96" stroke="#475569" stroke-width="1.5" marker-end="url(#dArr)"/>
+      </svg>
+    </div>
+
+    <h2><span class="pill p-s0">Stage 0</span> Complete Root Prerequisite Audit (7 Atomic Checks)</h2>
+    <p style="font-size:13px;margin:0 0 8px">Every single tool used anywhere in Unit 3.1 is traced back to its exact origin class. If even <strong>one</strong> row feels shaky, you pause and repair <em>only that row</em> before moving to Stage 1.</p>
+    <table class="atom">
+      <thead><tr><th>ID</th><th>Root Skill</th><th>Origin Class</th><th>Why Unit 3.1 Breaks Without It</th><th>Instant Pass Test</th></tr></thead>
+      <tbody>
+        <tr><td><span class="code-id">P0.1</span></td><td>Signed 1D numbers</td><td>Class 6 Maths</td><td>Component addition ($+4 - 6 = -2$) &amp; reversing direction ($-\vec{A}$)</td><td>Solve $+5 - 8 + 2$ in 2 seconds</td></tr>
+        <tr><td><span class="code-id">P0.2</span></td><td>Cartesian plane $(x,y)$</td><td>Class 8–9 Maths</td><td>Quadrant signs $(+,+), (-,+), (-,-), (+,-)$ for shadows</td><td>Plot $(-3, +4)$ &amp; name its quadrant (Q-II)</td></tr>
+        <tr><td><span class="code-id">P0.3</span></td><td>Pythagoras theorem</td><td>Class 7–8 Maths</td><td>Rebuilding arrow length $|\vec{R}| = \sqrt{R_x^2 + R_y^2}$</td><td>Hypotenuse of legs $(5, 12)$ → $13$</td></tr>
+        <tr><td><span class="code-id">P0.4</span></td><td>Right-triangle trig</td><td>Class 10 Maths</td><td>Projecting an arrow onto axes (touching = $\cos$, across = $\sin$)</td><td>Write adj &amp; opp for hypotenuse $H$ and $\theta$</td></tr>
+        <tr><td><span class="code-id">P0.5</span></td><td>Trig identity &amp; values</td><td>Class 10 Maths</td><td>$\cos^2\theta+\sin^2\theta=1$ (proves Parallelogram Law); $0^\circ\text{–}90^\circ$ + $37^\circ/53^\circ$</td><td>$\sin 37^\circ = 3/5,\; \cos 60^\circ = 1/2$</td></tr>
+        <tr><td><span class="code-id">P0.6</span></td><td>Distance vs displacement</td><td>Class 9 Science</td><td>Separates path-length scalar from straight-line vector</td><td>Full lap of $400\text{ m}$ track → $d=400,\, \Delta r=0$</td></tr>
+        <tr><td><span class="code-id">P0.7</span></td><td>Slope / tangent intuition</td><td>Class 10 Maths</td><td>Recovering angle from components: $\tan\alpha = |R_y|/|R_x|$</td><td>Rise $4$, run $3$ → steeper than $45^\circ$ ($53^\circ$)</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <!-- ==================== SHEET 2: STAGE 1 ATOMIC LADDER ==================== -->
+  <article class="sheet">
+    <div class="sheet-head">
+      <span>Stage 1 · Atomic Micro-Concept Ladder (Unit 3.1: Vectors)</span>
+      <span>Sheet 2 of 4 · 12 Zero-Gap Steps</span>
+    </div>
+    <h2><span class="pill p-s1">Stage 1</span> 12 Atomic Steps — Literally Zero Skipped Logic</h2>
+    <p style="font-size:12.8px;color:#475569;margin:0 0 10px">Rule: <strong>No step may assume anything not proven in Stage 0 or an earlier step.</strong> Read the “Why needed” column down the left to watch the whole subject build itself inevitably from scratch.</p>
+
+    <div class="ladder-item">
+      <div class="lh"><span><span class="code-id">1.1</span> Collapse of 1D Direction</span><span style="font-size:11px;color:#64748b">Uses: P0.1, P0.6</span></div>
+      <div><strong>Single idea:</strong> In 2D, direction spans $360^\circ$, so $+$ and $-$ cannot encode it; path length ($3+4=7$) diverges from net displacement ($5$).</div>
+      <div class="meta"><div><strong>Tension:</strong> Why does $3+4$ fail for a right-angle walk?</div><div><strong>Check:</strong> Name 3 values $3$ and $4$ can give ($7, 5, 1$).</div></div>
+    </div>
+
+    <div class="ladder-item">
+      <div class="lh"><span><span class="code-id">1.2</span> Arrow Representation &amp; Free Vectors</span><span style="font-size:11px;color:#64748b">Uses: 1.1</span></div>
+      <div><strong>Single idea:</strong> Represent a directional quantity by an arrow (length = magnitude $\ge 0$, tip = direction). Sliding it parallel to itself keeps it the <em>exact same</em> vector ($\vec{A} = \vec{B}$).</div>
+      <div class="meta"><div><strong>Why legal:</strong> Only magnitude + direction define a free vector.</div><div><strong>Boundary:</strong> Two arrows with same length at different angles are NOT equal.</div></div>
+    </div>
+
+    <div class="ladder-item">
+      <div class="lh"><span><span class="code-id">1.3</span> The 3-Part Vector Test (Why Current Isn’t a Vector)</span><span style="font-size:11px;color:#64748b">Uses: 1.1, 1.2</span></div>
+      <div><strong>Single idea:</strong> Vector = magnitude + direction + <strong>obeys vector addition</strong>. Electric current fails test #3 ($3\text{ A} + 4\text{ A} = 7\text{ A}$ at a $90^\circ$ junction).</div>
+      <div class="meta"><div><strong>Why needed:</strong> Prevents “arrow on diagram = vector” fallacy.</div><div><strong>Check:</strong> Classify mass, speed, force, current, displacement.</div></div>
+    </div>
+
+    <div class="ladder-item">
+      <div class="lh"><span><span class="code-id">1.4</span> Scaling, Flipping &amp; the Zero Vector</span><span style="font-size:11px;color:#64748b">Uses: P0.1, 1.2</span></div>
+      <div><strong>Single idea:</strong> $k\vec{A}$ scales length by $|k|$; negative $k$ flips direction $180^\circ$. $-\vec{A}$ is the exact opposite; $\vec{A} + (-\vec{A}) = \vec{0}$.</div>
+      <div class="meta"><div><strong>Why needed:</strong> Unlocks subtraction (step 1.7) &amp; unit vectors (step 1.5).</div><div><strong>Check:</strong> Draw $2\vec{A}$ and $-0.5\vec{A}$.</div></div>
+    </div>
+
+    <div class="ladder-item">
+      <div class="lh"><span><span class="code-id">1.5</span> Unit Vectors ($\hat{A}, \hat{\imath}, \hat{\jmath}$)</span><span style="font-size:11px;color:#64748b">Uses: 1.4</span></div>
+      <div><strong>Single idea:</strong> Divide any non-zero vector by its own length: $\hat{A} = \vec{A}/|\vec{A}|$. Result has length exactly $1$ and zero units—pure direction! Special axes: $\hat{\imath}$ ($+x$), $\hat{\jmath}$ ($+y$).</div>
+      <div class="meta"><div><strong>Why needed:</strong> Separates “how much” from “which way” algebraically.</div><div><strong>Check:</strong> What is the magnitude and unit of $\hat{\imath}$? ($1$, dimensionless).</div></div>
+    </div>
+
+    <div class="ladder-item">
+      <div class="lh"><span><span class="code-id">1.6</span> Geometric Addition (Triangle &amp; Parallelogram Laws)</span><span style="font-size:11px;color:#64748b">Uses: 1.2</span></div>
+      <div><strong>Single idea:</strong> Because vectors slide freely (1.2), head-to-tail walk (Triangle) and shared-tail pull (Parallelogram) produce the <em>identical</em> diagonal $\vec{R} = \vec{A} + \vec{B}$.</div>
+      <div class="meta"><div><strong>Key detail:</strong> True angle $\theta$ is measured <strong>tail-to-tail</strong>.</div><div><strong>Proof link:</strong> Opposite sides of a parallelogram are equal &amp; parallel.</div></div>
+    </div>
+
+    <div class="ladder-item">
+      <div class="lh"><span><span class="code-id">1.7</span> Zero-Skip Derivation of $R$ &amp; $\alpha$</span><span style="font-size:11px;color:#64748b">Uses: P0.3, P0.4, P0.5, 1.6</span></div>
+      <div><strong>Single idea:</strong> Drop one perpendicular from the parallelogram tip → right triangle with base $(A+B\cos\theta)$ and height $(B\sin\theta)$ → $R = \sqrt{A^2+B^2+2AB\cos\theta}$, $\tan\alpha = \frac{B\sin\theta}{A+B\cos\theta}$.</div>
+      <div class="meta"><div><strong>Every line shown:</strong> Expand square → apply $\cos^2\theta+\sin^2\theta=1$.</div><div><strong>Sanity:</strong> Check $\theta=0^\circ, 90^\circ, 180^\circ$ immediately!</div></div>
+    </div>
+
+    <div class="ladder-item">
+      <div class="lh"><span><span class="code-id">1.8</span> Vector Subtraction as “Add the Flip”</span><span style="font-size:11px;color:#64748b">Uses: 1.4, 1.7</span></div>
+      <div><strong>Single idea:</strong> $\vec{A} - \vec{B} \equiv \vec{A} + (-\vec{B})$. Angle flips $\theta \to 180^\circ-\theta$, so $|\vec{A}-\vec{B}| = \sqrt{A^2+B^2-2AB\cos\theta}$. Visually: arrow from <strong>tip of $\vec{B}$ to tip of $\vec{A}$</strong>.</div>
+      <div class="meta"><div><strong>Why huge:</strong> Powers $\Delta\vec{v} = \vec{v}_f - \vec{v}_i$ and relative velocity $\vec{v}_{AB}$.</div><div><strong>Check:</strong> Speed same ($20\text{ N} \to 20\text{ E}$) still gives $\Delta v = 20\sqrt{2}$.</div></div>
+    </div>
+
+    <div class="ladder-item">
+      <div class="lh"><span><span class="code-id">1.9</span> Orthogonal Resolution (The Axis-Shadow Machine)</span><span style="font-size:11px;color:#64748b">Uses: P0.4, 1.5</span></div>
+      <div><strong>Single idea:</strong> Any vector breaks uniquely into two perpendicular shadows: $\vec{A} = A_x\hat{\imath} + A_y\hat{\jmath}$. <strong>Invariant rule:</strong> axis touching $\theta$ gets $\cos\theta$; axis opposite $\theta$ gets $\sin\theta$.</div>
+      <div class="meta"><div><strong>Why better:</strong> Kills messy chained parallelograms forever.</div><div><strong>Inverse test:</strong> Check $\sqrt{A_x^2 + A_y^2} = A$!</div></div>
+    </div>
+
+    <div class="ladder-item">
+      <div class="lh"><span><span class="code-id">1.10</span> Signs Across All 4 Quadrants</span><span style="font-size:11px;color:#64748b">Uses: P0.2, 1.9</span></div>
+      <div><strong>Single idea:</strong> Resolve using the acute reference angle to get magnitudes, then stamp explicit $+$ / $-$ signs from the quadrant dot $(+,+),(-,+),(-,-),(+,-)$.</div>
+      <div class="meta"><div><strong>Why critical:</strong> Prevents silent sign errors in NW, SW, SE directions.</div><div><strong>Check:</strong> $10\text{ m}$ at $37^\circ$ N of W → $-8\hat{\imath} + 6\hat{\jmath}$.</div></div>
+    </div>
+
+    <div class="ladder-item">
+      <div class="lh"><span><span class="code-id">1.11</span> Summing $N$ Vectors &amp; Safe Reconstruction</span><span style="font-size:11px;color:#64748b">Uses: P0.1, P0.3, P0.7, 1.10</span></div>
+      <div><strong>Single idea:</strong> $R_x = \sum A_x$, $R_y = \sum A_y$ (ordinary 1D sums!). Rebuild $|\vec{R}| = \sqrt{R_x^2+R_y^2}$ and $\tan\alpha = |R_y|/|R_x|$ placed in the quadrant of $(R_x, R_y)$.</div>
+      <div class="meta"><div><strong>Why legal:</strong> Addition is commutative &amp; $\hat{\imath}, \hat{\jmath}$ don’t mix.</div><div><strong>Equilibrium:</strong> $\vec{R} = \vec{0} \iff R_x = 0 \text{ AND } R_y = 0$.</div></div>
+    </div>
+
+    <div class="ladder-item">
+      <div class="lh"><span><span class="code-id">1.12</span> Bridge to 2D Kinematics (Independent Clocks)</span><span style="font-size:11px;color:#64748b">Uses: 1.11</span></div>
+      <div><strong>Single idea:</strong> Write $\vec{r}(t) = x(t)\hat{\imath} + y(t)\hat{\jmath}$. Velocity and acceleration split cleanly into $x$ and $y$ 1D motions coupled <em>only</em> by shared time $t$ — unlocking Unit 3.3 (Projectiles)!</div>
+      <div class="meta"><div><strong>Payoff:</strong> Turns every 2D motion problem into two Class 11 Ch 2 problems.</div><div><strong>Next link:</strong> Set $a_x = 0,\; a_y = -g$.</div></div>
+    </div>
+  </article>
+
+  <!-- ==================== SHEET 3: STAGE 2 FADED PRACTICE ENGINE ==================== -->
+  <article class="sheet">
+    <div class="sheet-head">
+      <span>Stage 2 · 5-Rung Faded Scaffolding Practice Engine</span>
+      <span>Sheet 3 of 4 · Zero-Gap Practice</span>
+    </div>
+    <h2><span class="pill p-s2">Stage 2</span> Why Most Students Freeze — And How 5 Rungs Fix It</h2>
+    <p style="font-size:13px;margin:0 0 12px">Standard textbooks jump straight from <em>1 solved example</em> to <em>20 hard exercises</em>. That gap is where confidence breaks. Instead, every atomic concept moves through <strong>5 exact practice rungs</strong>:</p>
+
+    <div class="rung">
+      <strong>Rung 1 · Pattern Recognition (0 Algebra!)</strong><br/>
+      Before calculating anything, decide <em>which tool fits</em> in 10 seconds:<br/>
+      • “Two arrows, clean angle ($60^\circ, 90^\circ, 120^\circ$)” → <em>Parallelogram / equal-vector shortcut.</em><br/>
+      • “3+ arrows or weird angles ($37^\circ, 53^\circ$, compass directions)” → <em>Component table ($R_x, R_y$).</em><br/>
+      • “Same object before &amp; after turning/bouncing” → <em>Subtraction $\Delta\vec{v} = \vec{v}_f - \vec{v}_i$.</em><br/>
+      • “Held still / balanced” → <em>Equilibrium $R_x = 0,\; R_y = 0$.</em>
+    </div>
+
+    <div class="rung">
+      <strong>Rung 2 · Worked Model with “Why?” Annotations</strong><br/>
+      Every line has two halves: <em>the math</em> and <em>the hidden decision</em> (e.g., “We put $+x$ along Student A specifically so $F_{Ay} = 0$ for free—you are always allowed to rotate your axes!”).
+    </div>
+
+    <div class="rung">
+      <strong>Rung 3 · Faded Completion (Fill Just 1 Missing Step)</strong><br/>
+      Example: A hiker walks $5\text{ km}$ at $37^\circ$ N of E, then $6\text{ km}$ West.<br/>
+      • Leg 1: $+4\hat{\imath} + 3\hat{\jmath}$. &nbsp; • Leg 2: $-6\hat{\imath} + 0\hat{\jmath}$. &nbsp; • Total: $R_x = \mathbf{\text{[ ? ]}},\; R_y = \mathbf{+3}$.<br/>
+      <em>You supply only the sign/quadrant decision, then gradually we hide 2 steps, then 3 steps.</em>
+    </div>
+
+    <div class="rung">
+      <strong>Rung 4 · Clean Blank-Paper Solve (No Hints)</strong><br/>
+      Write the full sequence cleanly without peeking: <strong>Sketch → Axes → Split → Sum → Rebuild → Quadrant Check</strong>. (Matches the 6 progressive problems in <a href="./learn-phys11-ch3-1.html">Lesson 3.1 Sheet 5</a>.)
+    </div>
+
+    <div class="rung">
+      <strong>Rung 5 · Inverse, Boundary &amp; Synthesis Problems</strong><br/>
+      Flip the problem backward so you prove true mastery:<br/>
+      • <em>Inverse:</em> “Two equal forces $F$ give resultant $F$. Find angle $\theta$.” ($120^\circ$)<br/>
+      • <em>Design:</em> “Find the exact 3rd force $\vec{F}_3$ that freezes the box in equilibrium.”<br/>
+      • <em>Multi-chapter synthesis:</em> “A ball hits a wall at $45^\circ$ with speed $10\text{ m/s}$ and rebounds at $45^\circ$ with speed $10\text{ m/s}$. Find $\Delta\vec{p}$.” (Previews Class 11 Ch 4!)
+    </div>
+
+    <h2 style="margin-top:26px"><span class="pill p-s3">Stage 3</span> Complete Systems Stress-Test Protocol</h2>
+    <p style="font-size:13px;margin:0 0 10px">Before you call ANY physics or math idea “learned,” run it through these <strong>5 engineering sanity tests</strong>:</p>
+
+    <div class="stress-box">
+      <strong>Test A · Extreme-Value Limits</strong><br/>
+      Push variables to $0, \infty$, or right angles. In $R = \sqrt{A^2+B^2+2AB\cos\theta}$, setting $B=0 \implies R=A$; $\theta=0^\circ \implies A+B$; $\theta=180^\circ \implies |A-B|$.
+    </div>
+    <div class="stress-box">
+      <strong>Test B · Dimensional / Unit Consistency</strong><br/>
+      You can only add vectors with the <em>same</em> units ($\text{m} + \text{m}$, $\text{N} + \text{N}$). Unit vectors $\hat{\imath}, \hat{\jmath}$ must be dimensionless; $\cos\theta$ and $\sin\theta$ are pure ratios.
+    </div>
+    <div class="stress-box">
+      <strong>Test C · Symmetry &amp; Axis-Rotation Invariance</strong><br/>
+      Swapping $\vec{A}$ and $\vec{B}$ cannot change $|\vec{R}|$. Rotating your $(x,y)$ axes changes individual $A_x, A_y$, yet $\sqrt{A_x^2 + A_y^2}$ must stay identical!
+    </div>
+    <div class="stress-box">
+      <strong>Test D · Deliberate Breakage (Trap Bank)</strong><br/>
+      Test the 5 classic failures: (1) assuming $x$ is always $\cos$, (2) adding magnitudes directly, (3) dropping the minus in $\vec{v}_f-\vec{v}_i$, (4) skipping the quadrant plot for $\tan^{-1}$, (5) using interior corner angle instead of tail-to-tail $\theta$.
+    </div>
+  </article>
+
+  <!-- ==================== SHEET 4: CROSS-SYSTEM TRANSFER & NEXT STEPS ==================== -->
+  <article class="sheet">
+    <div class="sheet-head">
+      <span>Systems Thinking · Long-Range Connections (Class 11 → 12)</span>
+      <span>Sheet 4 of 4 · Transfer Map</span>
+    </div>
+
+    <h2><span class="pill p-sys">Transfer</span> Where This Exact Vector Machine Reappears</h2>
+    <p style="font-size:13px;margin:0 0 10px">This is why investing the time in zero-gap Stage 0–3 pays off across <em>every</em> upcoming chapter—you never have to re-learn vectors again, only plug in a new physical arrow:</p>
+
+    <div class="transfer-grid">
+      <div class="tcard"><strong>Class 11 · Ch 4 (Laws of Motion)</strong><br/>Free-Body Diagrams: resolve weight $mg$ into $mg\sin\theta$ &amp; $mg\cos\theta$ on an inclined plane (exact same rotated-axis trick from Step 1.9!).</div>
+      <div class="tcard"><strong>Class 11 · Ch 5 (Work &amp; Energy)</strong><br/>Only the shadow of force <em>along</em> displacement does work: $W = (F\cos\theta)\,s = \vec{F}\cdot\vec{s}$.</div>
+      <div class="tcard"><strong>Class 12 · Ch 1 (Electrostatics)</strong><br/>Superposition of electric fields $\vec{E}_{\text{net}} = \sum \vec{E}_i$ — literally Step 1.11 ($R_x, R_y$ table) + the $120^\circ$ equal-vector rule!</div>
+      <div class="tcard"><strong>Class 12 · Ch 4 (Magnetism)</strong><br/>Lorentz force $\vec{F} = q(\vec{v}\times\vec{B})$ &amp; circular orbit $\frac{mv^2}{r} = qvB$ — direct reuse of Unit 3.5 (Circular Motion).</div>
+    </div>
+
+    <h2>Now Compare the Whole Connected Flow</h2>
+    <table class="atom">
+      <thead><tr><th>Layer</th><th>What It Is For</th><th>Open It</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Zero-Gap Map (Here)</strong></td><td>Audit every hidden prerequisite &amp; atomic dependency before studying</td><td><span class="code-id">/blueprint/phys11-ch3</span></td></tr>
+        <tr><td><strong>Stage 0–3 Deep Guide</strong></td><td>Build full understanding slowly from scratch (6 A4 sheets, 305 KaTeX)</td><td><a href="./learn-phys11-ch3-1.html">/learn/phys11-ch3-1</a></td></tr>
+        <tr><td><strong>Stage 4 Loose Paper Notes</strong></td><td>Natural blank-paper revision sheets to copy onto real paper (2 A4 sheets)</td><td><a href="./notes-phys11-ch3.html">/notes/phys11-ch3</a></td></tr>
+        <tr><td><strong>Stage 4 Editorial Textbook</strong></td><td>Clean formal 6-page print-ready chapter reference</td><td><a href="./textbook-phys11-ch3.html">/textbook/phys11-ch3</a></td></tr>
+        <tr><td><strong>Stage 5 Vault Note &amp; Board</strong></td><td>Obsidian backlinks, concept transclusions &amp; Excalidraw glance board</td><td><a href="../#/note/11e6bdac91a0">Open Vault Note</a></td></tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:18px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b">
+      <strong>Stage 5 · Live Vault Backlinks:</strong>
+      <div id="bl" style="margin-top:6px">Loading connected chapters…</div>
+    </div>
+  </article>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
+          throwOnError: false,
+        });
+      }
+      try {
+        const res = await fetch('../data/notes/11e6bdac91a0.json');
+        if (res.ok) {
+          const data = await res.json();
+          const bl = data.backlinks || [];
+          document.getElementById('bl').innerHTML = bl.length
+            ? bl.map((b) => '<a style="display:inline-block;font-size:11px;color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;padding:2px 8px;border-radius:5px;text-decoration:none;margin:2px 4px 0 0" href="../#/note/' + b.id + '">' + b.title + '</a>').join('')
+            : 'No backlinks found.';
+        }
+      } catch {}
+    });
+  </script>
+</body>
+</html>
