@@ -1,35 +1,87 @@
 {
-  "schema": "antigravity-hub/v1",
-  "name": "NCERT Atlas (Class 6 → 12)",
-  "tagline": "Unified static study website connecting 247 NCERT chapters, 1,237 per-grade sub-topics, 36 atomic concepts, and zero-gap Stage 0–4 lessons.",
-  "category": "website",
+  "schema": "antigravity-hub/v2",
+  "name": "NCERT Atlas",
+  "tagline": "Turns seven years of isolated school textbooks into one connected, first-principles learning system from Class 6 to Class 12.",
+  "audience": "Built for Krishna's personal Class 6–12 PCMB mastery (inferred showcase audience: educators, peers, or builders exploring connected learning systems)",
+  "problem": "Textbooks trap ideas in isolated grades and hand out condensed formulas without the earlier intuition or skipped steps—while traditional knowledge graphs mix chapters and topics into unreadable hairballs.",
+  "pitch": "NCERT Atlas turns seven years of disconnected school textbooks—Class 6 through Class 12—into one calm, connected learning map. It cleanly separates a 247-chapter progression map from a deeper per-grade Topic & Hybrid graph that traces prerequisites forward, backward, and across subjects without merging grades together. For actual learning, it introduces a zero-gap Stage 0–4 flow that builds intuition slowly from first principles before condensing it onto copyable blank-paper notes.",
+  "category": "showcase",
   "status": "active",
   "accent": "#1d4ed8",
   "liveUrl": "https://autistickrishna.github.io/ncert-study-atlas/",
   "webEntry": "index.html",
   "runCommand": "python3 -m http.server 4173 --bind 127.0.0.1 --directory /Users/krishna/NCERT-Study-Vault/site",
+  "demoSteps": [
+    "Step 1: Start on the Dashboard (https://autistickrishna.github.io/ncert-study-atlas/#/) to frame the Class 6 → 12 promise, live mastery ring, and 5-step guided flow.",
+    "Step 2: Open Topic Graph (#/topic-graph), toggle between Topics Only and Hybrid (Chapters + Topics), and click a Class 11 topic to light up backward prerequisites, next-grade unlocks, and cross-subject bridges.",
+    "Step 3: Open Guided Lab (Ch 3) and flip to Loose Paper Notes to contrast slow zero-gap learning with hand-copyable blank-paper revision.",
+    "Step 4: Close in Library (#/library) by jumping via ⌘K search, cycling chapter mastery status, and expanding a Mermaid diagram in Fullscreen."
+  ],
+  "mindMap": {
+    "centerSub": "Class 6 → 12 Atlas",
+    "branches": [
+      {
+        "label": "The Problem",
+        "color": "#ef4444",
+        "items": [
+          { "label": "Isolated Grades", "detail": "Class 11–12 formulas arrive divorced from the Class 6–10 roots that actually explain them.", "url": "" },
+          { "label": "Skipped Intuition", "detail": "Condensed textbook summaries help you revise, not build a mental model from scratch.", "url": "" },
+          { "label": "Hairball Graphs", "detail": "Mixing chapters, umbrella concepts, and sub-topics in one graph makes navigation unusable.", "url": "" }
+        ]
+      },
+      {
+        "label": "Two Clean Maps",
+        "color": "#7c3aed",
+        "items": [
+          { "label": "Chapter Graph", "detail": "Clean 247-chapter progression across Class 6–12 & Bridge, separated into Maths, Physics, Chemistry, and Biology.", "url": "https://autistickrishna.github.io/ncert-study-atlas/#/chapter-graph" },
+          { "label": "Topic & Hybrid Graph", "detail": "Every chapter unpacked into its real sub-topics inside its own grade, linked forward, backward, and across subjects.", "url": "https://autistickrishna.github.io/ncert-study-atlas/#/topic-graph" }
+        ]
+      },
+      {
+        "label": "Zero-Gap Flow (Ch 3)",
+        "color": "#059669",
+        "items": [
+          { "label": "Stage 0 Blueprint", "detail": "Audits every hidden Class 6–10 prerequisite with a System DAG before starting the chapter.", "url": "https://autistickrishna.github.io/ncert-study-atlas/pages/blueprint-phys11-ch3.html" },
+          { "label": "Vectors Deep Guide", "detail": "Six white A4 sheets building vectors from scratch with zero skipped algebra steps and worked examples.", "url": "https://autistickrishna.github.io/ncert-study-atlas/pages/learn-phys11-ch3-1.html" },
+          { "label": "Projectiles Guide", "detail": "Five zero-skip sheets deriving parabolic flight, T, H, R, and cliff launches from one clock.", "url": "https://autistickrishna.github.io/ncert-study-atlas/pages/learn-phys11-ch3-2.html" },
+          { "label": "Loose Paper Notes", "detail": "Two dotted blank-paper sheets designed to copy straight onto real paper for fast revision.", "url": "https://autistickrishna.github.io/ncert-study-atlas/pages/notes-phys11-ch3.html" },
+          { "label": "Editorial Textbook", "detail": "Clean six-page print-ready reference contrasting formal structure with freeform paper notes.", "url": "https://autistickrishna.github.io/ncert-study-atlas/pages/textbook-phys11-ch3.html" }
+        ]
+      },
+      {
+        "label": "Study Workspace",
+        "color": "#1d4ed8",
+        "items": [
+          { "label": "Mastery Dashboard", "detail": "Tracks Class 6 → 12 completion live in browser storage with one-click class jumps.", "url": "https://autistickrishna.github.io/ncert-study-atlas/#/" },
+          { "label": "A4 Reader & Backlinks", "detail": "Bright white reading sheets with KaTeX math, live backlinks, status cycling, and ⌘K global search.", "url": "https://autistickrishna.github.io/ncert-study-atlas/#/library" },
+          { "label": "Zoomable Diagrams", "detail": "Auto-fitted light-theme Mermaid diagrams with drag-pan, wheel zoom, and fullscreen inspection.", "url": "https://autistickrishna.github.io/ncert-study-atlas/#/library" }
+        ]
+      }
+    ]
+  },
   "highlights": [
-    "247 NCERT chapters and 309 total notes compiled to static JSON with KaTeX math, backlinks, and localStorage mastery tracking",
-    "Interactive 247-chapter progression graph across Class 6–12 + Pre-11th Bridge with accurate Maths/Physics/Chemistry/Biology lanes",
-    "Per-grade Topic & Hybrid graph with 1,237 extracted sub-topics and 3,541 forward, backward, and cross-subject links",
-    "Zoomable, pannable, auto-fitted light-theme Mermaid diagrams with fullscreen lightbox and global ⌘K instant search",
-    "5 static-patched Stage 0–4 interactive pages for Class 11 Physics Ch 3 (Zero-Gap Blueprint, Vectors, Projectiles, Loose Paper Notes, Editorial Textbook)"
+    "Replaces disconnected grade-by-grade studying with two clean maps: a 247-chapter progression graph and a per-grade Topic & Hybrid graph tracing links forward and backward",
+    "Separates learning from revising via a complete Class 11 Physics Ch 3 prototype: zero-gap prerequisite audit → deep first-principles guides → loose blank-paper notes",
+    "Makes daily studying calm and friction-free with white A4 reading sheets, KaTeX math, live backlinks, instant ⌘K search, and local mastery tracking",
+    "Fixes unreadable diagram previews with auto-fitted, zoomable, pannable, fullscreen light-theme Mermaid rendering",
+    "Runs identically offline locally and live over HTTPS with zero backend infrastructure to maintain"
   ],
   "connections": [
-    "Local Obsidian vault: /Users/krishna/NCERT-Study-Vault/",
-    "GitHub repo & Pages: https://github.com/autistickrishna/ncert-study-atlas",
-    "Kept intentionally separate from /Users/krishna/Academia-Atlas/"
+    "Source Obsidian vault: /Users/krishna/NCERT-Study-Vault/",
+    "GitHub repository & Pages: https://github.com/autistickrishna/ncert-study-atlas",
+    "Intentionally kept separate from /Users/krishna/Academia-Atlas/"
   ],
   "nextSteps": [
-    "Polish minor display issues (raw > [!tip] marker in Vertical Thread callout, Maths lane label placement at top scroll, and LaTeX names in topic titles)",
-    "Expand Zero-Gap Stage 0–4 lessons to Class 11 Physics Ch 3 Units 3.4–3.5 and additional high-priority chapters",
-    "Add a one-command rebuild script to sync Obsidian vault edits into site/data/ plus JSON export/import for mastery progress"
+    "Expand the full Stage 0–4 guided lesson prototype to Ch 3 Units 3.4–3.5 (River–Boat, Rain–Umbrella, UCM) and more high-priority PCM chapters",
+    "Polish three minor visual artifacts: raw > [!tip] text in one callout, Topic Graph Maths lane label scroll position, and raw LaTeX names in extracted topic labels",
+    "Add a one-command vault-to-site rebuild script plus JSON export/import for localStorage mastery progress"
   ],
   "links": [
     { "label": "Live Site (GitHub Pages)", "url": "https://autistickrishna.github.io/ncert-study-atlas/" },
     { "label": "GitHub Repository", "url": "https://github.com/autistickrishna/ncert-study-atlas" },
+    { "label": "Topic & Hybrid Graph", "url": "https://autistickrishna.github.io/ncert-study-atlas/#/topic-graph" },
     { "label": "Ch 3 Zero-Gap Blueprint", "url": "https://autistickrishna.github.io/ncert-study-atlas/pages/blueprint-phys11-ch3.html" },
-    { "label": "Topic & Hybrid Graph", "url": "https://autistickrishna.github.io/ncert-study-atlas/#/topic-graph" }
+    { "label": "Ch 3 Loose Paper Notes", "url": "https://autistickrishna.github.io/ncert-study-atlas/pages/notes-phys11-ch3.html" }
   ],
-  "securityNote": "Parent vault holds .env (Notion token, never committed) and .obsidian/ (local workspace config). Site repo contains static public files only."
+  "securityNote": "Parent vault contains local-only .env (Notion API credentials, never committed) and .obsidian/ workspace files. Browser stores localStorage keys ncert_atlas_progress_v1 and ncert_atlas_theme."
 }
