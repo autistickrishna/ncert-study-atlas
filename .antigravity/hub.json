@@ -1,0 +1,35 @@
+{
+  "schema": "antigravity-hub/v1",
+  "name": "NCERT Atlas (Class 6 → 12)",
+  "tagline": "Unified static study website connecting 247 NCERT chapters, 1,237 per-grade sub-topics, 36 atomic concepts, and zero-gap Stage 0–4 lessons.",
+  "category": "website",
+  "status": "active",
+  "accent": "#1d4ed8",
+  "liveUrl": "https://autistickrishna.github.io/ncert-study-atlas/",
+  "webEntry": "index.html",
+  "runCommand": "python3 -m http.server 4173 --bind 127.0.0.1 --directory /Users/krishna/NCERT-Study-Vault/site",
+  "highlights": [
+    "247 NCERT chapters and 309 total notes compiled to static JSON with KaTeX math, backlinks, and localStorage mastery tracking",
+    "Interactive 247-chapter progression graph across Class 6–12 + Pre-11th Bridge with accurate Maths/Physics/Chemistry/Biology lanes",
+    "Per-grade Topic & Hybrid graph with 1,237 extracted sub-topics and 3,541 forward, backward, and cross-subject links",
+    "Zoomable, pannable, auto-fitted light-theme Mermaid diagrams with fullscreen lightbox and global ⌘K instant search",
+    "5 static-patched Stage 0–4 interactive pages for Class 11 Physics Ch 3 (Zero-Gap Blueprint, Vectors, Projectiles, Loose Paper Notes, Editorial Textbook)"
+  ],
+  "connections": [
+    "Local Obsidian vault: /Users/krishna/NCERT-Study-Vault/",
+    "GitHub repo & Pages: https://github.com/autistickrishna/ncert-study-atlas",
+    "Kept intentionally separate from /Users/krishna/Academia-Atlas/"
+  ],
+  "nextSteps": [
+    "Polish minor display issues (raw > [!tip] marker in Vertical Thread callout, Maths lane label placement at top scroll, and LaTeX names in topic titles)",
+    "Expand Zero-Gap Stage 0–4 lessons to Class 11 Physics Ch 3 Units 3.4–3.5 and additional high-priority chapters",
+    "Add a one-command rebuild script to sync Obsidian vault edits into site/data/ plus JSON export/import for mastery progress"
+  ],
+  "links": [
+    { "label": "Live Site (GitHub Pages)", "url": "https://autistickrishna.github.io/ncert-study-atlas/" },
+    { "label": "GitHub Repository", "url": "https://github.com/autistickrishna/ncert-study-atlas" },
+    { "label": "Ch 3 Zero-Gap Blueprint", "url": "https://autistickrishna.github.io/ncert-study-atlas/pages/blueprint-phys11-ch3.html" },
+    { "label": "Topic & Hybrid Graph", "url": "https://autistickrishna.github.io/ncert-study-atlas/#/topic-graph" }
+  ],
+  "securityNote": "Parent vault holds .env (Notion token, never committed) and .obsidian/ (local workspace config). Site repo contains static public files only."
+}
